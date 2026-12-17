@@ -755,15 +755,36 @@ const Hero = () => {
         id="heroParallaxStage"
         className={
           isDark
-            ? "relative overflow-hidden bg-[#05040B] pb-10 pt-24 text-white transition-all duration-700 sm:pb-12 sm:pt-28"
-            : "relative overflow-hidden bg-gradient-to-br from-[#F6F4FF] via-[#EFEAFF] to-[#FDF2F8] pb-10 pt-24 text-brand-ink transition-all duration-700 sm:pb-12 sm:pt-28"
+            ? "relative bg-[#080713] text-white pt-24 sm:pt-28 pb-10 sm:pb-12 transition-all duration-700 overflow-hidden"
+            : "relative bg-gradient-to-br from-[#F6F4FF] via-[#EFEAFF] to-[#FDF2F8] text-brand-ink pt-24 sm:pt-28 pb-10 sm:pb-12 transition-all duration-700 overflow-hidden"
         }
       >
         <div
-          ref={themeWaveRef}
-          id="heroThemeWave"
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/4 top-1/4 z-10 h-[520px] w-[520px] rounded-full border-2 border-purple-400/50 bg-gradient-to-r from-purple-500/20 via-fuchsia-400/20 to-pink-400/20 opacity-0 blur-xl"
+          ref={orbLeftRef}
+          id="heroOrbLeft"
+          className={
+            isDark
+              ? "parallax-layer pointer-events-none absolute -top-24 -left-32 w-[560px] h-[560px] rounded-full bg-purple-600/20 blur-[125px] transition-colors duration-700"
+              : "parallax-layer pointer-events-none absolute -top-20 -left-32 w-[540px] h-[540px] rounded-full bg-purple-300/35 blur-[110px] transition-colors duration-700"
+          }
+        />
+        <div
+          ref={orbRightRef}
+          id="heroOrbRight"
+          className={
+            isDark
+              ? "parallax-layer pointer-events-none absolute top-4 right-[-8%] w-[560px] h-[560px] rounded-full bg-fuchsia-600/15 blur-[125px] transition-colors duration-700"
+              : "parallax-layer pointer-events-none absolute top-4 right-[-8%] w-[560px] h-[560px] rounded-full bg-pink-200/45 blur-[115px] transition-colors duration-700"
+          }
+        />
+        <div
+          ref={orbBottomRef}
+          id="heroOrbBottom"
+          className={
+            isDark
+              ? "parallax-layer pointer-events-none absolute bottom-0 left-1/3 w-[440px] h-[300px] rounded-full bg-indigo-600/20 blur-[120px] transition-colors duration-700"
+              : "parallax-layer pointer-events-none absolute bottom-0 left-1/3 w-[440px] h-[300px] rounded-full bg-indigo-200/35 blur-[100px] transition-colors duration-700"
+          }
         />
 
         <div
@@ -772,67 +793,48 @@ const Hero = () => {
           aria-hidden="true"
           className={
             isDark
-              ? "pointer-events-none absolute z-0 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-fuchsia-500/15 opacity-0 blur-3xl transition-opacity duration-300"
-              : "pointer-events-none absolute z-0 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-purple-400/20 via-fuchsia-300/20 to-pink-300/15 opacity-0 blur-3xl transition-all duration-300"
+              ? "pointer-events-none absolute w-[560px] h-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-purple-600/25 via-fuchsia-500/20 to-indigo-500/20 blur-3xl transition-all duration-300 opacity-0 z-0"
+              : "pointer-events-none absolute w-[540px] h-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-purple-400/20 via-fuchsia-300/20 to-pink-300/15 blur-3xl transition-all duration-300 opacity-0 z-0"
           }
         />
 
         <div
-          ref={orbLeftRef}
-          id="heroOrbLeft"
-          className={
-            isDark
-              ? "parallax-layer pointer-events-none absolute -left-32 -top-24 h-[520px] w-[520px] rounded-full bg-indigo-600/20 blur-[120px] transition-colors duration-700"
-              : "parallax-layer pointer-events-none absolute -left-32 -top-20 h-[540px] w-[540px] rounded-full bg-purple-300/35 blur-[110px] transition-colors duration-700"
-          }
-        />
-        <div
-          ref={orbRightRef}
-          id="heroOrbRight"
-          className={
-            isDark
-              ? "parallax-layer pointer-events-none absolute right-[-8%] top-8 h-[540px] w-[540px] rounded-full bg-purple-600/20 blur-[120px] transition-colors duration-700"
-              : "parallax-layer pointer-events-none absolute right-[-8%] top-4 h-[560px] w-[560px] rounded-full bg-pink-200/45 blur-[115px] transition-colors duration-700"
-          }
-        />
-        <div
-          ref={orbBottomRef}
-          id="heroOrbBottom"
-          className={
-            isDark
-              ? "parallax-layer pointer-events-none absolute bottom-0 left-1/3 h-[300px] w-[440px] rounded-full bg-fuchsia-600/15 blur-[110px] transition-colors duration-700"
-              : "parallax-layer pointer-events-none absolute bottom-0 left-1/3 h-[300px] w-[440px] rounded-full bg-indigo-200/35 blur-[100px] transition-colors duration-700"
-          }
+          ref={themeWaveRef}
+          id="heroThemeWave"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-fuchsia-400/15 to-transparent opacity-0 z-0"
         />
 
         <canvas
           ref={neuralCanvasRef}
           id="heroNeuralCanvas"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-95"
+          aria-hidden="true"
         />
 
         <div
           ref={contentGridRef}
           id="heroContentGrid"
-          className="relative z-10 mx-auto grid w-[94%] max-w-[1440px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14"
+          className="relative z-10 w-[94%] max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[1.16fr_0.84fr] gap-8 sm:gap-10 lg:gap-12 items-center min-h-[430px] lg:min-h-[470px]"
         >
           {/* LEFT CONTENT */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-5 flex flex-col justify-center text-left">
             <div className="flex flex-wrap items-center gap-2.5">
               <div
                 id="heroEyebrow"
                 className={
                   isDark
-                    ? "hero-stagger hero-delay-1 inline-flex items-center gap-2.5 rounded-full border border-indigo-400/30 bg-[#131126]/90 px-4 py-1.5 text-xs font-semibold text-indigo-200 shadow-sm backdrop-blur-md transition-colors duration-500"
-                    : "hero-stagger hero-delay-1 inline-flex items-center gap-2.5 rounded-full border border-purple-200/90 bg-white/85 px-4 py-1.5 text-xs font-semibold text-brand-violet shadow-sm backdrop-blur-md transition-colors duration-500"
+                    ? "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-purple-400/30 shadow-sm text-[11px] sm:text-xs font-semibold text-purple-200 transition-colors duration-500 max-w-full"
+                    : "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-purple-200/90 shadow-sm text-[11px] sm:text-xs font-semibold text-brand-violet transition-colors duration-500 max-w-full"
                 }
               >
-                <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#8B5CF6]" />
-                <span id="heroEyebrowText">{currentSlide.title}</span>
-                <span className="opacity-35">|</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] animate-ping shrink-0" />
+                <span id="heroEyebrowText" className="truncate">
+                  {currentSlide.title}
+                </span>
+                <span className="opacity-35 shrink-0">|</span>
                 <span
                   id="heroSlideCounterBadge"
-                  className="font-mono text-[11px] tracking-wider opacity-90"
+                  className="font-mono text-[10.5px] sm:text-[11px] tracking-wider opacity-90 shrink-0"
                 >
                   {currentSlide.counter}
                 </span>
@@ -843,8 +845,8 @@ const Hero = () => {
               id="hero-heading"
               className={
                 isDark
-                  ? "hero-stagger hero-delay-2 tq-hero-title text-white transition-colors duration-500"
-                  : "hero-stagger hero-delay-2 tq-hero-title text-brand-ink transition-colors duration-500"
+                  ? "font-display font-extrabold text-3xl sm:text-5xl xl:text-[54px] tracking-[-0.03em] leading-[1.08] text-white transition-colors duration-500 max-w-3xl"
+                  : "font-display font-extrabold text-3xl sm:text-5xl xl:text-[54px] tracking-[-0.03em] leading-[1.08] text-brand-ink transition-colors duration-500 max-w-3xl"
               }
             >
               <span
@@ -854,7 +856,7 @@ const Hero = () => {
               >
                 {currentSlide.headlinePrefix}
               </span>
-              <span className="mt-1.5 block">
+              <span className="block mt-1">
                 <span
                   key={`accent-${currentSlide.id}`}
                   id="heroAnimatedPhrase"
@@ -874,68 +876,80 @@ const Hero = () => {
               id="heroSubcopy"
               className={
                 isDark
-                  ? "hero-stagger hero-delay-3 hero-copy-enter max-w-xl font-body text-sm leading-[1.68] text-slate-300/95 transition-colors duration-500 sm:text-[16px]"
-                  : "hero-stagger hero-delay-3 hero-copy-enter max-w-xl font-body text-sm leading-[1.68] text-brand-slate transition-colors duration-500 sm:text-[16px]"
+                  ? "hero-copy-enter text-slate-300 text-sm sm:text-[16px] leading-[1.68] max-w-2xl transition-colors duration-500"
+                  : "hero-copy-enter text-brand-slate text-sm sm:text-[16px] leading-[1.68] max-w-2xl transition-colors duration-500"
               }
             >
               {currentSlide.subcopy}
             </p>
 
-            {/* Capability Matrix Pills */}
-            <div
-              id="heroCapabilityMatrix"
-              className="hero-stagger hero-delay-3 flex flex-wrap items-center gap-2 pt-0.5"
-            >
-              {activeCategories.map((cat, idx) => {
-                const Icon = cat.icon;
-                const isActive = idx === activeSlide;
+            {/* Capability Selector Strip */}
+            <div className="pt-0.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  id="heroExploreLabel"
+                  className={`text-[9.5px] font-bold uppercase tracking-[0.24em] ${
+                    isDark ? "text-slate-400" : "text-brand-slate"
+                  }`}
+                >
+                  EXPLORE CAPABILITIES
+                </span>
+              </div>
+              <div
+                id="heroCapabilityMatrix"
+                className="flex flex-wrap gap-1.5 sm:gap-2"
+              >
+                {activeCategories.map((cat, idx) => {
+                  const Icon = cat.icon;
+                  const isActive = idx === activeSlide;
 
-                const activeClass = isDark
-                  ? "bg-gradient-to-r from-[#7B5CFF]/35 via-[#B845D9]/30 to-[#F43F8E]/30 border-purple-400/75 text-white shadow-sm"
-                  : "bg-gradient-to-r from-[#6D28D9] via-[#B845D9] to-[#F43F8E] border-transparent text-white shadow-pillGlow";
-                const idleClass = isDark
-                  ? "bg-white/[0.05] hover:bg-white/[0.11] border-white/12 text-slate-300 hover:text-white"
-                  : "bg-white/85 hover:bg-white border-purple-200/85 text-brand-ink hover:border-purple-300";
+                  const activeClass = isDark
+                    ? "bg-gradient-to-r from-[#7B5CFF]/35 via-[#B845D9]/30 to-[#F43F8E]/30 border-purple-400/75 text-white shadow-sm"
+                    : "bg-gradient-to-r from-[#6D28D9] via-[#B845D9] to-[#F43F8E] border-transparent text-white shadow-pillGlow";
+                  const idleClass = isDark
+                    ? "bg-white/[0.05] hover:bg-white/[0.11] border-white/12 text-slate-300 hover:text-white"
+                    : "bg-white/85 hover:bg-white border-purple-200/85 text-brand-ink hover:border-purple-300";
 
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => handleSelectSlide(idx, true)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-left transition-all ${
-                      isActive ? activeClass : idleClass
-                    }`}
-                  >
-                    <Icon
-                      className={`h-3.5 w-3.5 shrink-0 ${
-                        isActive
-                          ? "text-white"
-                          : isDark
-                          ? "text-indigo-300"
-                          : "text-brand-violet"
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => handleSelectSlide(idx, true)}
+                      className={`px-3 py-1.5 rounded-full border text-left transition-all inline-flex items-center gap-1.5 ${
+                        isActive ? activeClass : idleClass
                       }`}
-                    />
-                    <span className="whitespace-nowrap font-display text-[11px] font-semibold">
-                      {cat.shortTitle}
-                    </span>
-                  </button>
-                );
-              })}
+                    >
+                      <Icon
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isActive
+                            ? "text-white"
+                            : isDark
+                            ? "text-indigo-300"
+                            : "text-brand-violet"
+                        }`}
+                      />
+                      <span className="text-[11px] font-display font-semibold whitespace-nowrap">
+                        {cat.shortTitle}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* CTAs */}
-            <div className="hero-stagger hero-delay-4 flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 id="heroPrimaryCta"
                 href="#contact"
                 className={
                   isDark
-                    ? "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7B5CFF] via-[#B845D9] to-[#F43F8E] px-6 py-3.5 font-display text-xs font-bold text-white shadow-pillGlow transition-all hover:brightness-110 active:scale-[0.98] sm:text-sm"
-                    : "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#B845D9] to-[#F43F8E] px-6 py-3.5 font-display text-xs font-bold text-white shadow-pillGlow transition-all hover:brightness-110 active:scale-[0.98] sm:text-sm"
+                    ? "inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#7B5CFF] via-[#B845D9] to-[#F43F8E] hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm shadow-pillGlow transition-all active:scale-[0.98]"
+                    : "inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#B845D9] to-[#F43F8E] hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm shadow-pillGlow transition-all active:scale-[0.98]"
                 }
               >
                 <span>Let’s Build What’s Next</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="w-4 h-4" />
               </a>
 
               <Link
@@ -943,13 +957,13 @@ const Hero = () => {
                 to="/case-study"
                 className={
                   isDark
-                    ? "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-6 py-3.5 font-display text-xs font-semibold text-slate-100 backdrop-blur-md transition-all hover:bg-white/[0.14] sm:text-sm"
-                    : "inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/90 px-6 py-3.5 font-display text-xs font-semibold text-brand-ink shadow-sm transition-all hover:bg-white sm:text-sm"
+                    ? "inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-display font-semibold text-xs sm:text-sm transition-all"
+                    : "inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/90 hover:bg-white border border-purple-200 text-brand-ink font-display font-semibold text-xs sm:text-sm shadow-sm transition-all"
                 }
               >
                 <span>Explore Our Capabilities</span>
                 <ArrowUpRight
-                  className={`h-4 w-4 ${
+                  className={`w-4 h-4 ${
                     isDark ? "text-purple-300" : "text-brand-violet"
                   }`}
                 />
@@ -961,8 +975,8 @@ const Hero = () => {
               id="heroTrustLine"
               className={
                 isDark
-                  ? "hero-stagger hero-delay-5 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-slate-300/90"
-                  : "hero-stagger hero-delay-5 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-brand-slate"
+                  ? "flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-slate-300"
+                  : "flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-brand-slate"
               }
             >
               <span className="inline-flex items-center gap-1.5">
@@ -970,57 +984,57 @@ const Hero = () => {
               </span>
               <span className="opacity-30">•</span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> Mutual
+                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" /> Mutual
                 NDA &amp; 100% IP Ownership
               </span>
               <span className="opacity-30">•</span>
               <span className="inline-flex items-center gap-1.5">
-                <Zap className="h-3.5 w-3.5 text-purple-400" /> 24hr Scope
+                <Zap className="w-4 h-4 text-purple-500 shrink-0" /> 24hr Scope
                 Proposal
               </span>
             </div>
           </div>
 
-          {/* RIGHT 3D PARTICLE-Q EMBLEM */}
-          <div
-            id="heroCarouselShowcase"
-            className="relative flex min-h-[340px] w-full items-center justify-center overflow-visible sm:min-h-[440px] lg:min-h-[560px]"
-          >
+          {/* RIGHT 3D PARTICLE-Q EMBLEM & CONTROLS */}
+          <div className="relative flex flex-col items-center justify-center w-full">
             <div
-              ref={engineCardRef}
-              id="heroEngineCard"
-              className="relative h-[340px] w-full overflow-visible sm:h-[440px] lg:h-[560px]"
+              id="heroCarouselShowcase"
+              className="relative w-full max-w-[440px] sm:max-w-[490px] h-[300px] sm:h-[370px] lg:h-[420px] flex items-center justify-center rounded-3xl"
             >
-              <canvas
-                ref={particleCanvasRef}
-                id="tqParticleCanvas"
-                className="tq-particle-canvas absolute inset-0 h-full w-full"
-                role="img"
-                aria-label="Interactive three-dimensional Techquitoes stylized Q logo mark made from glowing particles"
-              />
+              <div
+                ref={engineCardRef}
+                id="heroEngineCard"
+                className="relative w-full h-full flex items-center justify-center overflow-hidden"
+              >
+                <canvas
+                  ref={particleCanvasRef}
+                  id="tqParticleCanvas"
+                  className="tq-particle-canvas w-full h-full"
+                  role="img"
+                  aria-label="Interactive three-dimensional Techquitoes stylized Q logo mark made from glowing particles"
+                />
+              </div>
             </div>
-          </div>
-        </div>
 
-        {/* BOTTOM CAROUSEL CONTROLS & SCROLL CUE */}
-        <div className="relative z-20 mt-8 flex flex-col items-center gap-2 sm:mt-10">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              id="heroSlidePrevBtn"
-              aria-label="Previous capability"
-              onClick={() => handleSelectSlide(activeSlide - 1, true)}
-              className={
-                isDark
-                  ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
-                  : "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200 bg-white/80 text-brand-ink transition-colors hover:bg-white"
-              }
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
+            <div className="mt-2 sm:mt-3 flex items-center justify-center gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                id="heroSlidePrevBtn"
+                aria-label="Previous capability"
+                onClick={() => handleSelectSlide(activeSlide - 1, true)}
+                className={
+                  isDark
+                    ? "w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/15 text-slate-200 flex items-center justify-center transition-colors shadow-sm"
+                    : "w-7 h-7 rounded-full bg-white/85 hover:bg-white border border-purple-200/80 text-brand-ink flex items-center justify-center transition-colors shadow-sm"
+                }
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
 
-            <div className="flex flex-col items-center gap-1.5">
-              <div id="heroCarouselDots" className="flex items-center gap-2">
+              <div
+                id="heroCarouselDots"
+                className="flex items-center justify-center gap-2"
+              >
                 {activeCategories.map((cat, idx) => {
                   const active = idx === activeSlide;
                   return (
@@ -1032,81 +1046,60 @@ const Hero = () => {
                       className={
                         isDark
                           ? active
-                            ? "hero-dot h-2.5 w-2.5 rounded-full bg-[#7C5CFF] transition-all"
-                            : "hero-dot h-2 w-2 rounded-full bg-white/25 transition-all hover:bg-white/50"
+                            ? "hero-dot w-2.5 h-2.5 rounded-full bg-[#7C5CFF] transition-all"
+                            : "hero-dot w-2 h-2 rounded-full bg-white/25 hover:bg-white/50 transition-all"
                           : active
-                          ? "hero-dot h-2.5 w-2.5 rounded-full bg-brand-violet transition-all"
-                          : "hero-dot h-2 w-2 rounded-full bg-purple-300 transition-all hover:bg-purple-400"
+                          ? "hero-dot w-2.5 h-2.5 rounded-full bg-brand-violet transition-all"
+                          : "hero-dot w-2 h-2 rounded-full bg-purple-300 hover:bg-purple-400 transition-all"
                       }
                     />
                   );
                 })}
               </div>
-              <span
-                className={`text-[9px] font-bold uppercase tracking-[0.26em] ${
-                  isDark ? "text-slate-400" : "text-brand-slate"
-                }`}
+
+              <button
+                type="button"
+                id="heroSlideNextBtn"
+                aria-label="Next capability"
+                onClick={() => handleSelectSlide(activeSlide + 1, true)}
+                className={
+                  isDark
+                    ? "w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/15 text-slate-200 flex items-center justify-center transition-colors shadow-sm"
+                    : "w-7 h-7 rounded-full bg-white/85 hover:bg-white border border-purple-200/80 text-brand-ink flex items-center justify-center transition-colors shadow-sm"
+                }
               >
-                EXPLORE CAPABILITIES
-              </span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                id="heroAutoplayToggle"
+                aria-label={
+                  isPlaying
+                    ? "Pause hero service rotation"
+                    : "Play hero service rotation"
+                }
+                aria-pressed={isPlaying}
+                title={
+                  isPlaying
+                    ? "Pause automatic service rotation"
+                    : "Resume automatic service rotation"
+                }
+                onClick={() => setIsPlaying((prev) => !prev)}
+                className={
+                  isDark
+                    ? "w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/15 text-slate-200 flex items-center justify-center transition-colors shadow-sm"
+                    : "w-7 h-7 rounded-full bg-white/85 hover:bg-white border border-purple-200/80 text-brand-ink flex items-center justify-center transition-colors shadow-sm"
+                }
+              >
+                {isPlaying ? (
+                  <Pause className="w-3 h-3" />
+                ) : (
+                  <Play className="w-3 h-3" />
+                )}
+              </button>
             </div>
-
-            <button
-              type="button"
-              id="heroAutoplayToggle"
-              aria-label={
-                isPlaying
-                  ? "Pause hero service rotation"
-                  : "Play hero service rotation"
-              }
-              aria-pressed={isPlaying}
-              title={
-                isPlaying
-                  ? "Pause automatic service rotation"
-                  : "Resume automatic service rotation"
-              }
-              onClick={() => setIsPlaying((prev) => !prev)}
-              className={
-                isDark
-                  ? "flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/30 bg-gradient-to-br from-[#7B5CFF]/20 to-[#B845D9]/20 text-purple-100 shadow-[0_0_22px_rgba(139,92,246,0.14)] transition-all hover:from-[#7B5CFF]/35 hover:to-[#B845D9]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05040B]"
-                  : "flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/60 bg-white/85 text-brand-violet shadow-sm transition-all hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-              }
-            >
-              {isPlaying ? (
-                <Pause className="h-4 w-4" />
-              ) : (
-                <Play className="h-4 w-4" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              id="heroSlideNextBtn"
-              aria-label="Next capability"
-              onClick={() => handleSelectSlide(activeSlide + 1, true)}
-              className={
-                isDark
-                  ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
-                  : "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200 bg-white/80 text-brand-ink transition-colors hover:bg-white"
-              }
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
           </div>
-
-          <a
-            href="#about"
-            aria-label="Scroll Down"
-            className={`group mt-0.5 flex flex-col items-center transition-colors ${
-              isDark
-                ? "text-slate-400 hover:text-white"
-                : "text-brand-slate hover:text-brand-ink"
-            }`}
-          >
-            <span className="flex h-8 w-5 items-start justify-center rounded-full border border-indigo-400/50 p-1">
-              <span className="h-2 w-1 animate-bounce rounded-full bg-[#7C5CFF]" />
-            </span>
-          </a>
         </div>
       </div>
     </section>
