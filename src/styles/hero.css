@@ -1,0 +1,320 @@
+/* ==========================================================================
+   HERO SECTION STYLES & KEYFRAMES
+   ========================================================================== */
+
+@keyframes textRotateIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) rotateX(-14deg) scale(0.985);
+    filter: blur(7px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroAccentSweep {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+@keyframes heroUnderlineReveal {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroPrefixSettle {
+  0% {
+    opacity: 0.35;
+    transform: translateY(7px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroCopySettle {
+  0% {
+    opacity: 0.35;
+    transform: translateY(9px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-word-swap {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background-size: 220% 100%;
+  animation:
+    textRotateIn 0.68s cubic-bezier(0.16, 1, 0.3, 1) both,
+    heroAccentSweep 1.15s ease-out 0.08s both;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 5px 18px rgba(168, 85, 247, 0.12));
+}
+
+.animate-word-swap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 8%;
+  bottom: -0.06em;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0),
+    rgba(216, 180, 254, 0.9),
+    rgba(244, 114, 182, 0.65),
+    rgba(167, 139, 250, 0)
+  );
+  transform-origin: left center;
+  animation: heroUnderlineReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  filter: blur(0.15px);
+}
+
+.hero-prefix-enter {
+  display: inline-block;
+  animation: heroPrefixSettle 0.52s ease-out both;
+}
+
+.hero-copy-enter {
+  animation: heroCopySettle 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes heroEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.06s;
+}
+.hero-delay-2 {
+  animation-delay: 0.16s;
+}
+.hero-delay-3 {
+  animation-delay: 0.26s;
+}
+.hero-delay-4 {
+  animation-delay: 0.36s;
+}
+.hero-delay-5 {
+  animation-delay: 0.44s;
+}
+
+@keyframes aiRipplePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(184, 69, 217, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(184, 69, 217, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 69, 217, 0);
+  }
+}
+
+.ai-pulse-once {
+  animation: aiRipplePulse 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes aiThemeWave {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.animate-theme-wave {
+  animation: aiThemeWave 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroContentMorph {
+  0% {
+    opacity: 0.25;
+    transform: translateY(10px) scale(0.99);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-hero-morph {
+  animation: heroContentMorph 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hero Parallax Stage & Layered Background */
+#heroParallaxStage {
+  position: relative;
+  isolation: isolate;
+  background-color: #080713 !important;
+  background-image: none !important;
+  transition: background-color 900ms ease, color 700ms ease;
+}
+
+#heroParallaxStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse at 78% 48%,
+      rgba(196, 164, 255, 0.3) 0%,
+      rgba(224, 203, 255, 0.18) 28%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 16% 12%,
+      rgba(214, 207, 255, 0.58) 0%,
+      transparent 45%
+    ),
+    linear-gradient(112deg, #f6f4ff 0%, #efeaff 48%, #fdf2f8 100%);
+  transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#heroParallaxStage.text-brand-ink::before {
+  opacity: 1;
+}
+
+#heroParallaxStage.text-brand-ink {
+  background-color: #f6f4ff !important;
+}
+
+#heroParallaxStage:not(.text-brand-ink)::before {
+  background:
+    radial-gradient(
+      ellipse at 78% 48%,
+      rgba(105, 72, 190, 0.17) 0%,
+      rgba(70, 48, 135, 0.09) 27%,
+      transparent 57%
+    ),
+    radial-gradient(
+      ellipse at 16% 12%,
+      rgba(59, 72, 150, 0.13) 0%,
+      transparent 43%
+    ),
+    linear-gradient(112deg, #080713 0%, #0b0919 48%, #0a0817 100%);
+  opacity: 1;
+}
+
+.tq-particle-canvas {
+  display: block;
+  z-index: 1;
+  touch-action: pan-y;
+  outline: 0;
+  background: transparent !important;
+}
+
+#heroCarouselShowcase {
+  isolation: isolate;
+  background: transparent !important;
+}
+
+#heroEngineCard {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+#heroContentGrid {
+  position: relative;
+  z-index: 2;
+}
+
+#heroNeuralCanvas {
+  opacity: 0.42;
+}
+
+#heroMouseGlow {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  #heroContentGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+  #heroCarouselShowcase {
+    margin-right: -2.5vw;
+  }
+}
+
+@media (max-width: 1023px) {
+  #heroCarouselShowcase {
+    min-height: clamp(300px, 75vw, 460px);
+  }
+  #heroEngineCard {
+    height: clamp(300px, 75vw, 460px);
+  }
+}
+
+@media (max-width: 640px) {
+  #heroContentGrid {
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-word-swap,
+  .animate-word-swap::after,
+  .hero-prefix-enter,
+  .hero-copy-enter {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .tq-particle-canvas {
+    animation: none !important;
+  }
+  #heroParallaxStage,
+  #heroParallaxStage * {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,219 @@
+/* ==========================================================================
+   HOME SECTIONS ANIMATIONS & SCOPED STYLES
+   ========================================================================== */
+
+/* Smooth Scroll Reveal Sections */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* DNA Accordion Cards Smooth Flex Transition */
+.dna-card {
+  transition:
+    flex 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Editorial Word-by-Word Scroll & Cursor Elasticity for Who We Are */
+.who-editorial-word {
+  display: inline-block;
+  color: #94a3b8;
+  font-weight: 500;
+  will-change: transform, color;
+  transition:
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    font-weight 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.who-editorial-word.is-lit {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.who-editorial-word.is-lit-accent {
+  color: #0f172a;
+  font-weight: 800;
+  text-shadow: 0 2px 14px rgba(109, 40, 217, 0.14);
+}
+
+.dark .who-editorial-word.is-lit,
+.dark .who-editorial-word.is-lit-accent {
+  color: #ffffff;
+}
+
+.who-subline-word {
+  display: inline-block;
+  color: #94a3b8;
+  font-weight: 500;
+  will-change: transform, color;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.who-subline-word.is-lit {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.dark .who-subline-word.is-lit {
+  color: #cbd5e1;
+}
+
+.reveal-section.is-visible .who-editorial-word {
+  transition-delay: var(--word-delay, 0ms);
+}
+
+/* Criss-Crossing Careers & Open Positions Marquee Ribbons */
+@keyframes tqCareersMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tqCareersMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tq-ribbon-track-left {
+  display: flex;
+  width: max-content;
+  animation: tqCareersMarqueeLeft 32s linear infinite;
+}
+
+.tq-ribbon-track-right {
+  display: flex;
+  width: max-content;
+  animation: tqCareersMarqueeRight 34s linear infinite;
+}
+
+.tq-careers-ribbon-wrap:hover .tq-ribbon-track-left,
+.tq-careers-ribbon-wrap:hover .tq-ribbon-track-right {
+  animation-play-state: paused;
+}
+
+/* Animated Global Reach Map Animations */
+@keyframes globalHubPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes globalArcFlow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes globalNodePulse {
+  0%,
+  100% {
+    r: 4.5;
+    opacity: 1;
+  }
+  50% {
+    r: 9.5;
+    opacity: 0.35;
+  }
+}
+
+@keyframes globalDotTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.global-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globalHubPulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.global-arc-path {
+  stroke-dasharray: 6 6;
+  animation: globalArcFlow 4.2s linear infinite;
+}
+
+.global-node-halo {
+  animation: globalNodePulse 2.8s ease-in-out infinite;
+}
+
+.global-dot-field {
+  animation: globalDotTwinkle 3.8s ease-in-out infinite;
+}
+
+.global-hub-pin {
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.global-hub-pin:hover {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-pulse-ring,
+  .global-arc-path,
+  .global-node-halo,
+  .global-dot-field,
+  .tq-ribbon-track-left,
+  .tq-ribbon-track-right {
+    animation: none !important;
+  }
+}
+
+/* AI Solutions Panel Entrance & Clean Scrollbar */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

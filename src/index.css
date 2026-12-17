@@ -1,0 +1,223 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import "./styles/global.css";
+@import "./styles/hero.css";
+@import "./styles/tortoise.css";
+@import "./styles/sections.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+:root {
+  --font-primary: "Plus Jakarta Sans", sans-serif;
+
+  /* Light Theme */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f8fa;
+  --bg-card: #ffffff;
+  --card: #f1eff3;
+  --text-primary: #1d1e20;
+  --text-secondary: #727586;
+  --muted: #d9d9d9;
+  --muted-foreground: #344054;
+
+  --border-primary: #e5e7eb;
+
+  --icon-bg: #f6f3fc;
+
+  --hover-bg: #f5f0ff;
+   --accent-start: #ff4fd8;
+  --accent-middle: #d946ef;
+  --accent-end: #a855f7;
+ /* Process Card */
+  --process-card-bg: #000000;
+  --process-card-inner: #0d0e15;
+  --process-card-border: #1e202a;
+
+}
+
+.dark {
+  /* Dark Theme */
+  --bg-primary: #14101f;
+  --bg-secondary: #1d1928;
+  --bg-card: #211d2c;
+  --muted: #333333;
+  --muted-foreground: #b0b0b0;
+  --card: #1c1c1c;
+  --text-primary: #ffffff;
+  --text-secondary: #b5b0c2;
+
+  --border-primary: #373142;
+
+  --icon-bg: #282238;
+
+  --hover-bg: #29213b;
+}
+
+
+/* =========================================
+   RESET & GLOBAL BASE TYPOGRAPHY
+   (Inside @layer base so Tailwind utilities always take precedence)
+========================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+
+    font-family: var(--font-body, "Inter", sans-serif);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    overflow-x: hidden;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+    color: var(--text-primary);
+
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+
+    transition: color 0.3s ease;
+  }
+
+  p {
+    font-family: var(--font-body, "Inter", sans-serif);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    color: var(--text-secondary);
+
+    transition: color 0.3s ease;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+}
+
+
+/* =========================================
+   THEME UTILITY CLASSES
+========================================= */
+
+@layer utilities {
+  .theme-bg {
+    background-color: var(--bg-primary);
+  }
+
+  .theme-bg-secondary {
+    background-color: var(--bg-secondary);
+  }
+
+  .theme-card {
+    background-color: var(--bg-card);
+  }
+
+  .theme-text {
+    color: var(--text-primary);
+  }
+
+  .theme-text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .theme-border {
+    border-color: var(--border-primary);
+  }
+
+  .theme-icon-bg {
+    background-color: var(--icon-bg);
+  }
+
+  .theme-hover-bg:hover {
+    background-color: var(--hover-bg);
+  }
+}
+
+
+/* =========================================
+   SMOOTH THEME TRANSITION
+========================================= */
+
+html,
+body,
+#root,
+nav,
+section,
+header,
+footer,
+main,
+div {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
