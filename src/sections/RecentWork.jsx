@@ -115,7 +115,7 @@ const RecentWork = () => {
     <RevealSection
       id="portfolio"
       ariaLabelledby="portfolio-heading"
-      className="relative w-full overflow-hidden border-y border-slate-200/70 bg-slate-50/70 py-16 dark:border-white/10 dark:bg-[var(--bg-secondary)] sm:py-20"
+      className="relative w-full overflow-hidden border-y border-slate-200/70 bg-slate-50/70 pt-14 pb-10 dark:border-white/10 dark:bg-[var(--bg-secondary)] sm:pt-16 sm:pb-12"
     >
       <div className="mx-auto w-[94%] max-w-[1440px] space-y-8">
         {/* HEADER + CATEGORY TABS */}

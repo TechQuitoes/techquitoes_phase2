@@ -49,30 +49,8 @@ const Footer = () => {
       <div className="relative z-10 mx-auto w-[94%] max-w-[1440px] space-y-10">
         {/* Top Grid */}
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_0.75fr_1.15fr] lg:gap-10">
-          {/* Column 1: Brand Identity, Primary Contact & Socials */}
+          {/* Column 1: Primary Contact & Socials */}
           <div className="space-y-4">
-            <Link
-              to="/"
-              onClick={scrollToTop}
-              aria-label="techquitoes Home"
-              className="inline-flex items-center gap-2.5"
-            >
-              <svg
-                viewBox="0 0 40 48"
-                className="h-8 w-auto shrink-0"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M27 5.5C14.5 4.5 7.5 13 7.5 23.5C7.5 33.5 14 39 20.5 42C23.2 43.5 23.8 46.5 24.5 47.5C25.5 41 28.5 34.5 30.5 26.5C31.6 21.5 30.5 17 28 17C26.2 17 25.2 19.5 25.2 24C25.2 28.5 23.4 30.5 20.8 30.5C15.4 30.5 12.8 25 12.8 17.5C12.8 9.5 17.2 10 27 10C29.3 10 30.3 9 30.3 7.5C30.3 6.2 29 5.6 27 5.5Z"
-                  fill="#FFFFFF"
-                />
-              </svg>
-              <span className="font-display text-2xl font-extrabold tracking-[-0.03em] text-white">
-                techquitoes
-              </span>
-            </Link>
-
             <p className="max-w-sm font-body text-xs leading-relaxed text-purple-100/85 sm:text-[13.5px]">
               Enterprise software engineering, cross-platform Flutter apps, AI
               automation, and Microsoft 365 SharePoint solutions engineered for

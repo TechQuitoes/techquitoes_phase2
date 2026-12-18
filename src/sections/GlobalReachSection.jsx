@@ -22,13 +22,16 @@ const GlobalReachSection = () => {
     <RevealSection
       id="global-reach"
       ariaLabelledby="global-reach-heading"
-      className="relative w-full overflow-hidden bg-[#061525] py-8 text-white sm:py-9"
+      className="relative w-full overflow-hidden border-y border-purple-400/20 bg-gradient-to-br from-[#240B3B] via-[#351152] to-[#1D0A33] py-8 text-white sm:py-9"
     >
-      <div className="mx-auto w-[94%] max-w-[1440px]">
+      <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-fuchsia-500/15 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-24 right-1/5 h-96 w-96 rounded-full bg-purple-500/15 blur-[110px]" />
+
+      <div className="relative z-10 mx-auto w-[94%] max-w-[1440px]">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[0.94fr_1.42fr_0.86fr] lg:gap-7">
           {/* LEFT: Stats & Copy */}
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-amber-400">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-purple-300/25 bg-white/[0.08] px-3 py-1 text-[11px] font-bold tracking-wide text-[#F472B6]">
               <Globe className="h-3.5 w-3.5" />
               <span>Global Reach</span>
             </div>
@@ -38,25 +41,27 @@ const GlobalReachSection = () => {
               className="font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-3xl lg:text-[36px]"
             >
               <span className="block">Serving Clients</span>
-              <span className="mt-0.5 block">Worldwide</span>
+              <span className="mt-0.5 block bg-gradient-to-r from-[#C084FC] via-[#E879F9] to-[#F472B6] bg-clip-text text-transparent">
+                Worldwide
+              </span>
             </h2>
 
-            <p className="max-w-sm font-body text-xs leading-relaxed text-slate-300/90">
+            <p className="max-w-sm font-body text-xs leading-relaxed text-purple-100/85">
               We work remotely with businesses across 140+ Countries, helping
               them build, rank, automate, and grow online — wherever they are.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold text-white">
-                <Globe2 className="h-3.5 w-3.5 text-amber-400" />
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-purple-300/20 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white">
+                <Globe2 className="h-3.5 w-3.5 text-[#E879F9]" />
                 <span>140+ Countries</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold text-white">
-                <MessageSquare className="h-3.5 w-3.5 text-amber-400" />
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-purple-300/20 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white">
+                <MessageSquare className="h-3.5 w-3.5 text-[#E879F9]" />
                 <span>2K+ Reviews</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold text-white">
-                <Headphones className="h-3.5 w-3.5 text-amber-400" />
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-purple-300/20 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white">
+                <Headphones className="h-3.5 w-3.5 text-[#E879F9]" />
                 <span>Reliable Support</span>
               </div>
             </div>
@@ -64,7 +69,7 @@ const GlobalReachSection = () => {
 
           {/* CENTER: Animated Dot-Matrix World Map */}
           <div className="relative mx-auto w-full max-w-[540px]">
-            <div className="relative h-[205px] overflow-hidden rounded-lg border border-sky-400/10 bg-[#061A30] shadow-xl sm:h-[222px]">
+            <div className="relative h-[205px] overflow-hidden rounded-2xl border border-purple-400/25 bg-[#180729]/95 shadow-2xl sm:h-[222px]">
               <svg
                 id="globalReachMapSvg"
                 viewBox="0 0 800 420"
@@ -79,9 +84,9 @@ const GlobalReachSection = () => {
                     cy="46%"
                     r="55%"
                   >
-                    <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.34" />
-                    <stop offset="55%" stopColor="#0284C7" stopOpacity="0.09" />
-                    <stop offset="100%" stopColor="#061A30" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#9333EA" stopOpacity="0.34" />
+                    <stop offset="55%" stopColor="#C026D3" stopOpacity="0.12" />
+                    <stop offset="100%" stopColor="#1A092C" stopOpacity="0" />
                   </radialGradient>
                   <radialGradient
                     id="globalHubAmberGlow"
@@ -89,9 +94,9 @@ const GlobalReachSection = () => {
                     cy="50%"
                     r="50%"
                   >
-                    <stop offset="0%" stopColor="#FEF3C7" stopOpacity="1" />
-                    <stop offset="45%" stopColor="#F59E0B" stopOpacity="0.72" />
-                    <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#FAE8FF" stopOpacity="1" />
+                    <stop offset="45%" stopColor="#E879F9" stopOpacity="0.75" />
+                    <stop offset="100%" stopColor="#C026D3" stopOpacity="0" />
                   </radialGradient>
                   <pattern
                     id="globalDotPattern"
@@ -99,7 +104,7 @@ const GlobalReachSection = () => {
                     height="6.5"
                     patternUnits="userSpaceOnUse"
                   >
-                    <circle cx="2" cy="2" r="1.05" fill="#60A5FA" />
+                    <circle cx="2" cy="2" r="1.05" fill="#C084FC" />
                   </pattern>
                   <mask id="globalContinentsMask">
                     <rect width="800" height="420" fill="#000000" />
@@ -127,9 +132,9 @@ const GlobalReachSection = () => {
 
                 <g
                   fill="none"
-                  stroke="#FCD34D"
+                  stroke="#F0ABFC"
                   strokeWidth="1.35"
-                  strokeOpacity="0.82"
+                  strokeOpacity="0.85"
                   strokeLinecap="round"
                 >
                   {GLOBAL_MAP_ARCS.map((arc, idx) => (
@@ -150,13 +155,13 @@ const GlobalReachSection = () => {
                         cy={h.y}
                         r={h.halo}
                         fill="url(#globalHubAmberGlow)"
-                        opacity={h.primary ? "0.68" : "0.45"}
+                        opacity={h.primary ? "0.65" : "0.45"}
                       />
                       <circle
                         cx={h.x}
                         cy={h.y}
                         r={h.r}
-                        fill="#FDE68A"
+                        fill="#F5D0FE"
                         className="global-node-halo"
                         style={{
                           animationDelay: `${-(idx * 0.45).toFixed(2)}s`,
@@ -176,7 +181,7 @@ const GlobalReachSection = () => {
           </div>
 
           {/* RIGHT: White Channel Directory Card */}
-          <div className="space-y-2 rounded-2xl border border-slate-200/80 bg-white p-3.5 text-brand-ink shadow-xl">
+          <div className="space-y-2 rounded-2xl border border-purple-200/80 bg-white p-3.5 text-brand-ink shadow-xl">
             <button
               type="button"
               onClick={() =>
@@ -185,7 +190,7 @@ const GlobalReachSection = () => {
                   prefill: "Inquiry via Kwork, Fiverr & Upwork",
                 })
               }
-              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 text-left transition-all hover:border-amber-300 hover:bg-amber-50/60"
+              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 text-left transition-all hover:border-purple-300 hover:bg-purple-50/80"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-300 font-display text-xs font-extrabold text-slate-950">
@@ -218,7 +223,7 @@ const GlobalReachSection = () => {
               href="https://www.linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-sky-300 hover:bg-sky-50/70"
+              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-purple-300 hover:bg-purple-50/80"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0A66C2] font-display text-[11px] font-extrabold text-white">
@@ -240,7 +245,7 @@ const GlobalReachSection = () => {
               href="https://wa.me/919826000000"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-emerald-300 hover:bg-emerald-50/70"
+              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-purple-300 hover:bg-purple-50/80"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white">
@@ -262,7 +267,7 @@ const GlobalReachSection = () => {
               href="https://www.facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-blue-300 hover:bg-blue-50/70"
+              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-purple-300 hover:bg-purple-50/80"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1877F2] font-display text-xs font-extrabold text-white">

@@ -8,7 +8,7 @@ const FiveStepProcess = () => {
     <RevealSection
       id="how-we-work"
       ariaLabelledby="five-step-heading"
-      className="relative w-full overflow-hidden border-b border-slate-200/70 bg-white py-16 dark:border-white/10 dark:bg-[var(--bg-primary)] sm:py-20"
+      className="relative w-full overflow-hidden border-b border-slate-200/70 bg-white pt-10 pb-14 dark:border-white/10 dark:bg-[var(--bg-primary)] sm:pt-12 sm:pb-16"
     >
       <div className="mx-auto w-[94%] max-w-[1440px] space-y-10">
         <div className="mx-auto max-w-2xl space-y-2.5 text-center">

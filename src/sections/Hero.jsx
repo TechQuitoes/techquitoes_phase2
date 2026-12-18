@@ -748,15 +748,15 @@ const Hero = () => {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative w-full overflow-hidden"
+      className="relative w-full min-h-screen min-h-dvh flex flex-col overflow-hidden"
     >
       <div
         ref={stageRef}
         id="heroParallaxStage"
         className={
           isDark
-            ? "relative bg-[#080713] text-white pt-24 sm:pt-28 pb-10 sm:pb-12 transition-all duration-700 overflow-hidden"
-            : "relative bg-gradient-to-br from-[#F6F4FF] via-[#EFEAFF] to-[#FDF2F8] text-brand-ink pt-24 sm:pt-28 pb-10 sm:pb-12 transition-all duration-700 overflow-hidden"
+            ? "relative flex-1 w-full min-h-screen min-h-dvh flex flex-col justify-center bg-[#080713] text-white pt-24 sm:pt-28 pb-10 sm:pb-12 transition-all duration-700 overflow-hidden"
+            : "relative flex-1 w-full min-h-screen min-h-dvh flex flex-col justify-center bg-gradient-to-br from-[#F6F4FF] via-[#EFEAFF] to-[#FDF2F8] text-brand-ink pt-24 sm:pt-28 pb-10 sm:pb-12 transition-all duration-700 overflow-hidden"
         }
       >
         <div

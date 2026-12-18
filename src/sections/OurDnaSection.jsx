@@ -50,8 +50,8 @@ const OurDnaSection = () => {
             if (isExpanded) {
               return (
                 <div
-                  key={item.num}
-                  className="dna-card flex flex-col items-stretch gap-5 rounded-3xl border border-white/80 bg-white p-5 text-brand-ink shadow-2xl dark:border-white/20 dark:bg-[#171326] dark:text-white sm:flex-row sm:p-6 lg:flex-[1.75]"
+                  key={`${item.num}-open`}
+                  className="dna-card animate-card-enter flex flex-col items-stretch gap-5 rounded-3xl border border-white/80 bg-white p-5 text-brand-ink shadow-2xl dark:border-white/20 dark:bg-[#171326] dark:text-white sm:flex-row sm:p-6 lg:flex-[1.75]"
                 >
                   <div className="relative h-40 w-full shrink-0 overflow-hidden rounded-2xl bg-slate-900 sm:h-auto sm:w-44 lg:w-48">
                     <img
@@ -102,7 +102,7 @@ const OurDnaSection = () => {
 
             return (
               <div
-                key={item.num}
+                key={`${item.num}-closed`}
                 role="button"
                 tabIndex={0}
                 aria-expanded="false"
