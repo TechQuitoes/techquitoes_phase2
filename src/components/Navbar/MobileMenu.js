@@ -3,17 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import AuthButton from "./AuthButton";
 import { useAudience } from "../../context/AudienceContext";
-
-const SOLUTIONS_ITEMS = [
-  {
-    label: "Our Services",
-    path: "/service",
-  },
-  {
-    label: "AI-powered Innovation",
-    path: "/service",
-  },
-];
+import { SERVICES_ITEMS } from "../../data/navData";
 
 const DNA_ITEMS = [
   {
@@ -86,7 +76,7 @@ const AccordionSection = ({
 );
 
 const MobileMenu = ({ open, setOpen }) => {
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [dnaOpen, setDnaOpen] = useState(false);
   const { audience, setAudience } = useAudience();
   const location = useLocation();
@@ -94,7 +84,7 @@ const MobileMenu = ({ open, setOpen }) => {
 
   const close = () => {
     setOpen(false);
-    setSolutionsOpen(false);
+    setServicesOpen(false);
     setDnaOpen(false);
   };
 
@@ -171,12 +161,12 @@ const MobileMenu = ({ open, setOpen }) => {
             </span>
           </a>
 
-          {/* SOLUTIONS */}
+          {/* SERVICES */}
           <AccordionSection
-            title="Solutions"
-            items={SOLUTIONS_ITEMS}
-            isOpen={solutionsOpen}
-            onToggle={() => setSolutionsOpen((prev) => !prev)}
+            title="Services"
+            items={SERVICES_ITEMS}
+            isOpen={servicesOpen}
+            onToggle={() => setServicesOpen((prev) => !prev)}
             onLinkClick={close}
           />
 

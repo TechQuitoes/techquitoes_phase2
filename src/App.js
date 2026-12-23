@@ -30,6 +30,9 @@ import Footer from "./components/layout/ Footer";
 import CEO from "./main/CEO";
 import RemoteWork from "./components/remote/RemoteWork";
 import Aproch from "./components/our-aproch/Aproch";
+import WebSaasDevelopment from "./pages/WebSaasDevelopment";
+import MobileAppDevelopment from "./pages/MobileAppDevelopment";
+import CloudDigitalGrowth from "./pages/CloudDigitalGrowth";
 
 
 function App() {
@@ -45,8 +48,10 @@ function App() {
     location.pathname === "/login" ||
     location.pathname === "/signup" ||
     location.pathname === "/form" ||
-    
-    location.pathname === "/partnership";
+    location.pathname === "/partnership" ||
+    location.pathname === "/web-saas-development" ||
+    location.pathname === "/mobile-app-development" ||
+    location.pathname === "/cloud-digital-growth";
 
   const hideChatbot =
     location.pathname.startsWith("/admin") ||
@@ -66,6 +71,18 @@ function App() {
             <Routes>
               <Route path="/" element={<Body />} />
               <Route path="/service" element={<Service />} />
+              <Route
+                path="/web-saas-development"
+                element={<WebSaasDevelopment />}
+              />
+              <Route
+                path="/mobile-app-development"
+                element={<MobileAppDevelopment />}
+              />
+              <Route
+                path="/cloud-digital-growth"
+                element={<CloudDigitalGrowth />}
+              />
               <Route path="/why-choose-us" element={<RemoteWork />} />
               <Route path="/our-approach" element={<Aproch />} />
               <Route path="/case-study" element={<CaseStudy />} />

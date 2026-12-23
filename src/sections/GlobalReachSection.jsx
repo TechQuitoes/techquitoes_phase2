@@ -96,7 +96,7 @@ const GlobalReachSection = () => {
                   >
                     <stop offset="0%" stopColor="#FAE8FF" stopOpacity="1" />
                     <stop offset="45%" stopColor="#E879F9" stopOpacity="0.75" />
-                    <stop offset="100%" stopColor="#C026D3" stopOpacity="0" />
+                    <stop offset="100%" stopColoKworkr="#C026D3" stopOpacity="0" />
                   </radialGradient>
                   <pattern
                     id="globalDotPattern"
@@ -187,18 +187,18 @@ const GlobalReachSection = () => {
               onClick={() =>
                 triggerContact({
                   mode: "brief",
-                  prefill: "Inquiry via Kwork, Fiverr & Upwork",
+                  prefill: "Inquiry via  Fiverr & Upwork",
                 })
               }
               className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 text-left transition-all hover:border-purple-300 hover:bg-purple-50/80"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-300 font-display text-xs font-extrabold text-slate-950">
-                  K
+                  U
                 </span>
                 <div className="min-w-0">
                   <div className="font-display text-xs font-bold leading-tight text-brand-ink">
-                    Kwork
+                    Upwork
                   </div>
                   <div className="truncate text-[10.5px] text-brand-slate">
                     Professional services &amp; projects
@@ -210,9 +210,7 @@ const GlobalReachSection = () => {
                     <span className="rounded bg-lime-100 px-1.5 text-lime-900">
                       upwork
                     </span>
-                    <span className="rounded bg-amber-200 px-1.5 text-amber-950">
-                      KWORK
-                    </span>
+                    
                   </div>
                 </div>
               </div>

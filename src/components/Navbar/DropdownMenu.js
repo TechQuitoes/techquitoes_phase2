@@ -1,40 +1,64 @@
 import { Link } from "react-router-dom";
 
 const ICONS = {
-  "Our Services": (
+  "Web & SaaS Development": (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       className="h-[18px] w-[18px]"
     >
-      <path
-        d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 3z"
+      <rect
+        x="3"
+        y="4"
+        width="18"
+        height="16"
+        rx="2"
         stroke="currentColor"
         strokeWidth="1.4"
-        strokeLinejoin="round"
+      />
+      <path
+        d="M3 9h18"
+        stroke="currentColor"
+        strokeWidth="1.4"
       />
     </svg>
   ),
 
-  "AI-powered Innovation": (
+  "Mobile App Development": (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className="h-[18px] w-[18px]"
+    >
+      <rect
+        x="7"
+        y="2"
+        width="10"
+        height="20"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M12 18h.01"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
+
+  "Cloud & Digital Growth": (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       className="h-[18px] w-[18px]"
     >
       <path
-        d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+        d="M7 18h10a4 4 0 0 0 .9-7.9A5 5 0 0 0 8.2 9 3.5 3.5 0 0 0 7 18z"
         stroke="currentColor"
         strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-
-      <circle
-        cx="12"
-        cy="12"
-        r="3.2"
-        stroke="currentColor"
-        strokeWidth="1.4"
+        strokeLinejoin="round"
       />
     </svg>
   ),

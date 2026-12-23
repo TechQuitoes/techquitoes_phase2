@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import DropdownMenu from "./DropdownMenu";
 import ThemeToggle from "./ThemeToggle";
 import AuthButton from "./AuthButton";
+import { SERVICES_ITEMS } from "../../data/navData";
 
 const DesktopMenu = ({ isDarkHero = false, isSolidHeader = false }) => {
   const location = useLocation();
@@ -51,14 +52,14 @@ const DesktopMenu = ({ isDarkHero = false, isSolidHeader = false }) => {
           <span>Why Us</span>
         </a>
 
-        {/* SOLUTIONS (Existing Hover Dropdown Preserved) */}
+        {/* SERVICES (Existing Hover Dropdown Preserved) */}
         <div className="group relative">
           <a
             href="/#core-services"
             onClick={(e) => handleSectionNav(e, "core-services")}
             className={navLinkClass}
           >
-            <span>Solutions</span>
+            <span>Services</span>
             <span className={dropdownArrowClass}>↓</span>
           </a>
 
@@ -71,17 +72,8 @@ const DesktopMenu = ({ isDarkHero = false, isSolidHeader = false }) => {
             "
           >
             <DropdownMenu
-              title="SOLUTIONS"
-              items={[
-                {
-                  label: "Our Services",
-                  path: "/service",
-                },
-                {
-                  label: "AI-powered Innovation",
-                  path: "/service",
-                },
-              ]}
+              title="SERVICES"
+              items={SERVICES_ITEMS}
               featured={{
                 title: "See AI-powered Innovation in action",
                 description:
