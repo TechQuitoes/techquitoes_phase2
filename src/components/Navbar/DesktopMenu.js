@@ -5,20 +5,20 @@ import ThemeToggle from "./ThemeToggle";
 import AuthButton from "./AuthButton";
 import { SERVICES_ITEMS } from "../../data/navData";
 
-const DesktopMenu = ({ isDarkHero = false, isSolidHeader = false }) => {
+const DesktopMenu = ({ isDarkHero = false, allowDarkTheme = false }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
   const navLinkClass = isDarkHero
-    ? "group relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[12px] font-semibold text-slate-200 transition-colors hover:text-purple-300 xl:text-[13px]"
-    : isSolidHeader
-    ? "group relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[12px] font-semibold text-brand-slate transition-colors hover:text-brand-violet dark:text-slate-200 dark:hover:text-purple-300 xl:text-[13px]"
-    : "group relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[12px] font-semibold text-brand-slate transition-colors hover:text-brand-violet xl:text-[13px]";
+    ? "group relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[11px] font-semibold text-slate-200 transition-colors hover:text-purple-300 xl:text-[12px]"
+    : allowDarkTheme
+    ? "group relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[11px] font-semibold text-brand-slate transition-colors hover:text-brand-violet dark:text-slate-200 dark:hover:text-purple-300 xl:text-[12px]"
+    : "group relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[11px] font-semibold text-brand-slate transition-colors hover:text-brand-violet xl:text-[12px]";
 
-  const dropdownArrowClass = `ml-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] transition-all duration-300 group-hover:rotate-180 ${
+  const dropdownArrowClass = `ml-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full text-[8px] transition-all duration-300 group-hover:rotate-180 ${
     isDarkHero
       ? "bg-white/10 text-purple-200 group-hover:bg-purple-500 group-hover:text-white"
-      : isSolidHeader
+      : allowDarkTheme
       ? "bg-purple-100 text-brand-violet group-hover:bg-brand-violet group-hover:text-white dark:bg-white/10 dark:text-purple-200"
       : "bg-purple-100 text-brand-violet group-hover:bg-brand-violet group-hover:text-white"
   }`;
@@ -157,12 +157,12 @@ const DesktopMenu = ({ isDarkHero = false, isSolidHeader = false }) => {
 
       {/* RIGHT ACTIONS: Theme Toggle + Login/Admin Icon + Partner With Us */}
       <div className="flex shrink-0 items-center gap-2.5">
-        <ThemeToggle isDarkHero={isDarkHero} isSolidHeader={isSolidHeader} />
-        <AuthButton isDarkHero={isDarkHero} isSolidHeader={isSolidHeader} />
+        <ThemeToggle isDarkHero={isDarkHero} allowDarkTheme={allowDarkTheme} />
+        <AuthButton isDarkHero={isDarkHero} allowDarkTheme={allowDarkTheme} />
 
         <Link
           to="/partnership"
-          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#7B5CFF] via-[#B845D9] to-[#F43F8E] px-4 py-2 font-display text-xs font-bold text-white shadow-pillGlow transition-all hover:brightness-110 active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-[13px]"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#7B5CFF] via-[#B845D9] to-[#F43F8E] px-3.5 py-1.5 font-display text-[11px] font-bold text-white shadow-pillGlow transition-all hover:brightness-110 active:scale-[0.98] sm:px-4 sm:py-2 sm:text-[12px]"
         >
           <span>Partner With Us</span>
           <ArrowRight className="h-3.5 w-3.5" />

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { Mail, MapPin } from "lucide-react";
 import { useSiteUI } from "../../context/SiteUIContext";
@@ -14,6 +14,7 @@ const SOLUTION_LINKS = [
 const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const { triggerContact, openLegalModal } = useSiteUI();
+  const isHome = useLocation().pathname === "/";
 
   const handleCopyEmail = async () => {
     try {
@@ -41,7 +42,9 @@ const Footer = () => {
   return (
     <footer
       id="site-footer"
-      className="relative z-10 w-full overflow-hidden bg-gradient-to-b from-[#6B1D7B] via-[#531769] to-[#3B1152] pb-12 pt-28 text-white sm:pt-32"
+      className={`relative z-10 w-full overflow-hidden bg-gradient-to-b from-[#6B1D7B] via-[#531769] to-[#3B1152] pb-12 text-white ${
+        isHome ? "pt-28 sm:pt-32" : "pt-14 sm:pt-16"
+      }`}
     >
       {/* Subtle Ambient Footer Glow */}
       <div className="pointer-events-none absolute -bottom-32 left-1/4 h-[280px] w-[480px] rounded-full bg-fuchsia-500/15 blur-3xl" />

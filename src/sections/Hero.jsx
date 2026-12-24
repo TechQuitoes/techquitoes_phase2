@@ -265,7 +265,7 @@ const Hero = () => {
 
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % activeCategories.length);
-    }, 4200);
+    }, 6200);
 
     return () => clearInterval(timer);
   }, [isPlaying, activeSlide, activeCategories.length]);
@@ -500,7 +500,7 @@ const Hero = () => {
     try {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0, 0, 7.2);
+      camera.position.set(0, 0, 6.7);
 
       renderer = new THREE.WebGLRenderer({
         canvas,
@@ -535,7 +535,7 @@ const Hero = () => {
       document.body.appendChild(samplerSvg);
 
       const qBounds = { x: 17, y: 14, width: 45, height: 98 };
-      const qScale = 4.35 / qBounds.height;
+      const qScale = 5.05 / qBounds.height;
 
       for (let i = 0; i < count; i += 1) {
         let sx;
@@ -605,7 +605,7 @@ const Hero = () => {
         const w = Math.max(1, host.clientWidth);
         const h = Math.max(1, host.clientHeight);
         camera.aspect = w / h;
-        camera.position.z = w < 500 ? 8.4 : 7.2;
+        camera.position.z = w < 500 ? 8.0 : 6.7;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       };
@@ -999,7 +999,7 @@ const Hero = () => {
           <div className="relative flex flex-col items-center justify-center w-full">
             <div
               id="heroCarouselShowcase"
-              className="relative w-full max-w-[440px] sm:max-w-[490px] h-[300px] sm:h-[370px] lg:h-[420px] flex items-center justify-center rounded-3xl"
+              className="relative w-full max-w-[480px] sm:max-w-[540px] h-[340px] sm:h-[420px] lg:h-[470px] flex items-center justify-center rounded-3xl"
             >
               <div
                 ref={engineCardRef}

@@ -33,11 +33,6 @@ const OurDnaSection = () => {
               Apart
             </h2>
           </div>
-
-          <p className="max-w-md font-body text-xs leading-relaxed text-purple-100/80 sm:text-sm">
-            Click any pillar card to expand our engineering depth, delivery
-            standards, and measurable business outcomes.
-          </p>
         </div>
 
         <div className="flex flex-col gap-4 lg:min-h-[360px] lg:flex-row">

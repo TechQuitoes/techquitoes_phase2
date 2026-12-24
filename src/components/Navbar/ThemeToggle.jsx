@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
-const ThemeToggle = ({ isDarkHero = false, isSolidHeader = false }) => {
+const ThemeToggle = ({
+  isDarkHero = false,
+  isSolidHeader = false,
+  allowDarkTheme,
+}) => {
+  const useDarkTheme = allowDarkTheme ?? isSolidHeader;
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme") === "dark";
   });
@@ -27,7 +32,7 @@ const ThemeToggle = ({ isDarkHero = false, isSolidHeader = false }) => {
       className={
         isDarkHero
           ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-white shadow-sm transition-colors hover:bg-white/15"
-          : isSolidHeader
+          : useDarkTheme
           ? "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink shadow-sm transition-colors hover:bg-white dark:border-white/15 dark:bg-white/[0.08] dark:text-white dark:hover:bg-white/15"
           : "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink shadow-sm transition-colors hover:bg-white"
       }

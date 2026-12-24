@@ -260,28 +260,6 @@ const GlobalReachSection = () => {
               </div>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:text-brand-ink" />
             </a>
-
-            <a
-              href="https://www.facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/90 px-3 py-2 transition-all hover:border-purple-300 hover:bg-purple-50/80"
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1877F2] font-display text-xs font-extrabold text-white">
-                  f
-                </span>
-                <div className="min-w-0">
-                  <div className="font-display text-xs font-bold leading-tight text-brand-ink">
-                    Facebook
-                  </div>
-                  <div className="truncate text-[10.5px] text-brand-slate">
-                    News, work &amp; client updates
-                  </div>
-                </div>
-              </div>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:text-brand-ink" />
-            </a>
           </div>
         </div>
       </div>

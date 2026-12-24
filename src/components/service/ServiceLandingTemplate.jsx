@@ -33,7 +33,6 @@ const ServiceLandingTemplate = ({
   faqsConfig,
   relatedSolutions,
   finalCta,
-  footerLinks,
 }) => {
   const navigate = useNavigate();
   const { setAudience } = useAudience();
@@ -87,9 +86,9 @@ const ServiceLandingTemplate = ({
   };
 
   return (
-    <div className="min-h-screen bg-white pt-16 font-sans text-[#1E1B4B] antialiased selection:bg-purple-200 selection:text-[#1E1B4B] sm:pt-[72px]">
+    <div className="min-h-screen bg-white font-sans text-[#1E1B4B] antialiased selection:bg-purple-200 selection:text-[#1E1B4B]">
       {/* 2. BREADCRUMB + INNER PAGE HERO */}
-      <section className="relative w-full overflow-hidden border-b border-purple-100 bg-gradient-to-br from-[#F6F4FF] via-[#EFEAFF] to-[#FDF2F8] pb-8 pt-6 sm:pb-10 sm:pt-7">
+      <section className="relative w-full overflow-hidden border-b border-purple-100 bg-gradient-to-br from-[#F6F4FF] via-[#EFEAFF] to-[#FDF2F8] pb-8 pt-24 sm:pb-10 sm:pt-[100px]">
         <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-purple-300/30 blur-[90px]" />
         <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-pink-200/40 blur-[90px]" />
 
@@ -724,41 +723,6 @@ const ServiceLandingTemplate = ({
           </div>
         </div>
       </section>
-
-      {/* PAGE-ONLY FOOTER */}
-      <footer className="w-full border-t border-white/10 bg-[#1C0B2E] py-7 text-purple-200/80">
-        <div className="mx-auto flex w-[94%] max-w-[1440px] flex-col items-center justify-between gap-4 text-xs sm:flex-row">
-          <span>© 2026 techquitoes. All rights reserved. · Indore, India</span>
-          <div className="flex items-center gap-4">
-            {footerLinks.map((link) =>
-              link.homeSection ? (
-                <a
-                  key={link.label}
-                  href={`/#${link.homeSection.id}`}
-                  onClick={(e) =>
-                    handleHomeSectionNav(
-                      e,
-                      link.homeSection.id,
-                      link.homeSection.audience
-                    )
-                  }
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.label}
-                  to={link.to}
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

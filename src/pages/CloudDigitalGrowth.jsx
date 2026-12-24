@@ -71,15 +71,6 @@ const CloudDigitalGrowth = () => {
         title: "Scale Your Cloud, Pipelines & Growth Together",
         subtitle: "Free cloud cost & marketing funnel review within 24 hours.",
       }}
-      footerLinks={[
-        { label: "Home", to: "/" },
-        { label: "1. Web & SaaS", to: "/web-saas-development" },
-        { label: "2. Mobile Apps", to: "/mobile-app-development" },
-        {
-          label: "Book Discovery Call",
-          homeSection: { id: "connect-section" },
-        },
-      ]}
     />
   );
 };

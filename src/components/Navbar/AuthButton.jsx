@@ -6,8 +6,10 @@ import toast from "react-hot-toast";
 const AuthButton = ({
   isDarkHero = false,
   isSolidHeader = false,
+  allowDarkTheme,
   onNavigate,
 }) => {
+  const useDarkTheme = allowDarkTheme ?? isSolidHeader;
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
@@ -39,7 +41,7 @@ const AuthButton = ({
         className={
           isDarkHero
             ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-white shadow-sm transition-colors hover:bg-white/15"
-            : isSolidHeader
+            : useDarkTheme
             ? "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink shadow-sm transition-colors hover:bg-white dark:border-white/15 dark:bg-white/[0.08] dark:text-white dark:hover:bg-white/15"
             : "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink shadow-sm transition-colors hover:bg-white"
         }
@@ -71,7 +73,7 @@ const AuthButton = ({
         className={
           isDarkHero
             ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-white shadow-sm transition-colors hover:border-red-400/50 hover:bg-red-500/20 hover:text-red-200"
-            : isSolidHeader
+            : useDarkTheme
             ? "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink shadow-sm transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 dark:border-white/15 dark:bg-white/[0.08] dark:text-white dark:hover:bg-red-500/20 dark:hover:text-red-300"
             : "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink shadow-sm transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600"
         }

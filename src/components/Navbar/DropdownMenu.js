@@ -132,8 +132,8 @@ const DropdownMenu = ({
 
         <p
           className="
-            px-3 pb-3 pt-2
-            text-[11px]
+            px-3 pb-2.5 pt-2
+            text-[10px]
             font-bold
             tracking-[0.24em]
             text-violet-500/70
@@ -149,9 +149,9 @@ const DropdownMenu = ({
               key={item.label}
               className="
                 group/item
-                flex items-center gap-3.5
+                flex items-center gap-3
                 rounded-2xl
-                px-3.5 py-4
+                px-3.5 py-3
                 transition-colors duration-200
                 hover:bg-violet-50/80
               "
@@ -160,7 +160,7 @@ const DropdownMenu = ({
               {/* Icon */}
               <span
                 className="
-                  flex h-10 w-10
+                  flex h-9 w-9
                   shrink-0
                   items-center justify-center
                   rounded-xl
@@ -181,7 +181,7 @@ const DropdownMenu = ({
               <span
                 className="
                   flex-1
-                  text-[17px]
+                  text-[14px]
                   font-semibold
                   tracking-[-0.01em]
                   theme-text
@@ -252,7 +252,7 @@ const DropdownMenu = ({
 
           <span
             className="
-              text-[11px]
+              text-[10px]
               font-bold
               tracking-[0.24em]
               text-violet-500/70
@@ -263,9 +263,9 @@ const DropdownMenu = ({
 
           <h4
             className="
-              mt-3
+              mt-2.5
               font-serif
-              text-[20px]
+              text-[17px]
               font-medium
               leading-snug
               theme-text
@@ -276,8 +276,8 @@ const DropdownMenu = ({
 
           <p
             className="
-              mt-2.5
-              text-[13.5px]
+              mt-2
+              text-[12.5px]
               leading-relaxed
               theme-text-secondary
             "
@@ -289,11 +289,11 @@ const DropdownMenu = ({
             to={featured.href ?? "/"}
             className="
               group/cta
-              mt-5
+              mt-4
               inline-flex
               items-center
               gap-1.5
-              text-[13.5px]
+              text-[12.5px]
               font-semibold
               text-violet-600
               transition-colors duration-200

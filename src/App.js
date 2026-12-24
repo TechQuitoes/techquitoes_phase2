@@ -47,11 +47,7 @@ function App() {
     location.pathname.startsWith("/admin") ||
     location.pathname === "/login" ||
     location.pathname === "/signup" ||
-    location.pathname === "/form" ||
-    location.pathname === "/partnership" ||
-    location.pathname === "/web-saas-development" ||
-    location.pathname === "/mobile-app-development" ||
-    location.pathname === "/cloud-digital-growth";
+    location.pathname === "/form";
 
   const hideChatbot =
     location.pathname.startsWith("/admin") ||

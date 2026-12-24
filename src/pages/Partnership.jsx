@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import TechStack from "../components/partnership/TechStack";
 import ContactForm from "../components/partnership/ContactForm";
 import FeatureCards from "../components/partnership/FeatureCards";
-import Footer from "../components/partnership/Footer";
 
 /* ---------------------------------------------------------------------- */
 /* Hero particle constellation canvas                                     */
@@ -301,6 +300,10 @@ function HeroParticles({ containerRef }) {
 export default function Partnership() {
   const heroRef = useRef(null);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="theme-bg theme-text min-h-screen transition-colors duration-300">
       
@@ -310,7 +313,6 @@ export default function Partnership() {
         ref={heroRef}
         className="
           relative
-          mt-20
           flex
           min-h-[65vh]
           flex-col
@@ -318,10 +320,10 @@ export default function Partnership() {
           justify-center
           overflow-hidden
           px-[5%]
-          pt-28
+          pt-32
           pb-36
           text-center
-          md:pt-32
+          md:pt-36
           md:pb-40
         "
         style={{
@@ -458,10 +460,6 @@ export default function Partnership() {
 
         <ContactForm />
       </div>
-
-      {/* ---------------- Footer ---------------- */}
-
-      <Footer />
     </div>
   );
 }

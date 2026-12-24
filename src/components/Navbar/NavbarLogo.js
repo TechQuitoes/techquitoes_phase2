@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
 
-const NavbarLogo = ({ isDarkHero = false, isSolidHeader = false }) => {
+const NavbarLogo = ({
+  isDarkHero = false,
+  isSolidHeader = false,
+  allowDarkTheme,
+}) => {
+  const useDarkTheme = allowDarkTheme ?? isSolidHeader;
   const blackLogoClass =
     "h-7 w-[138px] shrink-0 object-contain sm:h-8 sm:w-[157px]";
   const whiteLogoClass =
@@ -18,7 +23,7 @@ const NavbarLogo = ({ isDarkHero = false, isSolidHeader = false }) => {
           alt="techquitoes"
           className={whiteLogoClass}
         />
-      ) : isSolidHeader ? (
+      ) : useDarkTheme ? (
         <>
           <img
             src="/techqblack.png"

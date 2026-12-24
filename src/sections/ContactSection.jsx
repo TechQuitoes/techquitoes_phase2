@@ -18,7 +18,7 @@ import {
   UserCheck,
   Video,
 } from "lucide-react";
-import useSendEmail from "../hooks/useSendEmail";
+import api from "../api";
 import { useSiteUI } from "../context/SiteUIContext";
 
 const FOCUS_TOPICS = [
@@ -80,7 +80,7 @@ const STATS_CARDS = [
 const ContactSection = () => {
   const { contactMode, setContactMode, briefPrefill, prefillTick } =
     useSiteUI();
-  const { sendEmail, loading } = useSendEmail();
+  const [loading, setLoading] = useState(false);
 
   const days = useMemo(() => {
     const list = [];
@@ -157,6 +157,8 @@ const ContactSection = () => {
 
   const handleCallSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     const name = callName.trim();
     const email = callEmail.trim();
 
@@ -166,43 +168,53 @@ const ContactSection = () => {
     }
 
     setCallError("");
+    setLoading(true);
 
-    const messageSummary = [
-      `Type: 30-Min Discovery Call`,
-      `Date & Time: ${selectedDay} at ${selectedSlot} (${timezone})`,
-      `Focus Area: ${selectedTopic}`,
-      `Agenda: ${callAgenda.trim() || "N/A"}`,
-    ].join("\n");
+    try {
+      await api.post("/api/contact", {
+        form_type: "discovery_call",
+        name,
+        email,
+        date: selectedDay,
+        time_slot: selectedSlot,
+        timezone,
+        topic: selectedTopic,
+        agenda: callAgenda.trim() || undefined,
+      });
 
-    const ok = await sendEmail({
-      user_name: name,
-      user_email: email,
-      email,
-      message: messageSummary,
-    });
-
-    if (ok) {
       toast.success("Discovery Call Scheduled 🚀");
-    } else {
-      toast.error("Could not send email via EmailJS, showing local confirmation.");
+      setConfirmation({
+        title: "Discovery Call Scheduled!",
+        subtitle: `Calendar invite & Google Meet link sent to ${email}.`,
+        rows: [
+          { label: "Attendee", value: `${name} (${email})` },
+          {
+            label: "Date & Time",
+            value: `${selectedDay} at ${selectedSlot} (${timezone})`,
+          },
+          { label: "Focus Area", value: selectedTopic },
+        ],
+      });
+      setCallName("");
+      setCallEmail("");
+      setCallAgenda("");
+    } catch (error) {
+      console.error("Discovery call submit error:", error);
+      const errMsg =
+        error.response?.data?.detail ||
+        error.response?.data?.message ||
+        "Could not schedule discovery call. Please try again.";
+      setCallError(errMsg);
+      toast.error(errMsg);
+    } finally {
+      setLoading(false);
     }
-
-    setConfirmation({
-      title: "Discovery Call Scheduled!",
-      subtitle: `Calendar invite & Google Meet link sent to ${email}.`,
-      rows: [
-        { label: "Attendee", value: `${name} (${email})` },
-        {
-          label: "Date & Time",
-          value: `${selectedDay} at ${selectedSlot} (${timezone})`,
-        },
-        { label: "Focus Area", value: selectedTopic },
-      ],
-    });
   };
 
   const handleBriefSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     const name = briefName.trim();
     const email = briefEmail.trim();
     const details = briefDetails.trim();
@@ -215,44 +227,50 @@ const ContactSection = () => {
     }
 
     setBriefError("");
-    const servicesList =
-      selectedServices.length > 0
-        ? selectedServices.join(", ")
-        : "Custom Software";
+    setLoading(true);
 
-    const messageSummary = [
-      `Type: Project Brief`,
-      `Services: ${servicesList}`,
-      `Budget: ${briefBudget}`,
-      `Timeline: ${briefTimeline}`,
-      `Details: ${details}`,
-    ].join("\n");
+    const servicesArray =
+      selectedServices.length > 0 ? selectedServices : ["Custom Software"];
+    const servicesList = servicesArray.join(", ");
 
-    const ok = await sendEmail({
-      user_name: name,
-      user_email: email,
-      email,
-      message: messageSummary,
-    });
+    try {
+      await api.post("/api/contact", {
+        form_type: "project_brief",
+        name,
+        email,
+        services: servicesArray,
+        budget: briefBudget,
+        timeline: briefTimeline,
+        details,
+      });
 
-    if (ok) {
       toast.success("Project Brief Received 🚀");
-    } else {
-      toast.error("Could not send email via EmailJS, showing local confirmation.");
+      setConfirmation({
+        title: "Project Brief Received!",
+        subtitle: `A Solution Architect will send your scope & estimate to ${email} within 24 hours.`,
+        rows: [
+          { label: "Client", value: `${name} (${email})` },
+          { label: "Services", value: servicesList },
+          {
+            label: "Budget & Timeline",
+            value: `${briefBudget} · ${briefTimeline}`,
+          },
+        ],
+      });
+      setBriefName("");
+      setBriefEmail("");
+      setBriefDetails("");
+    } catch (error) {
+      console.error("Project brief submit error:", error);
+      const errMsg =
+        error.response?.data?.detail ||
+        error.response?.data?.message ||
+        "Could not send project brief. Please try again.";
+      setBriefError(errMsg);
+      toast.error(errMsg);
+    } finally {
+      setLoading(false);
     }
-
-    setConfirmation({
-      title: "Project Brief Received!",
-      subtitle: `A Solution Architect will send your scope & estimate to ${email} within 24 hours.`,
-      rows: [
-        { label: "Client", value: `${name} (${email})` },
-        { label: "Services", value: servicesList },
-        {
-          label: "Budget & Timeline",
-          value: `${briefBudget} · ${briefTimeline}`,
-        },
-      ],
-    });
   };
 
   return (

@@ -22,8 +22,15 @@ const Navbar = () => {
   const thumbRef = useRef(null);
 
   const isHome = location.pathname === "/";
-  const isSolidHeader = scrolled || !isHome;
-  const isDarkHero = isHome && audience === "startup" && !scrolled;
+  const isPartnership = location.pathname === "/partnership";
+  const isServicePage =
+    location.pathname === "/web-saas-development" ||
+    location.pathname === "/mobile-app-development" ||
+    location.pathname === "/cloud-digital-growth";
+  const isSolidHeader = scrolled;
+  const isDarkHero =
+    ((isHome && audience === "startup") || isPartnership) && !scrolled;
+  const allowDarkTheme = isSolidHeader || (!isHome && !isServicePage);
 
   // Scroll listener for navbar backdrop & top scroll progress line
   useEffect(() => {
@@ -41,7 +48,7 @@ const Navbar = () => {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   // Position sliding thumb in Audience Switcher
   useLayoutEffect(() => {
@@ -82,7 +89,7 @@ const Navbar = () => {
 
   const inactiveAudienceClass = isDarkHero
     ? "font-semibold text-slate-300 hover:text-white"
-    : isSolidHeader
+    : allowDarkTheme
     ? "font-semibold text-brand-slate hover:text-brand-ink dark:text-slate-300 dark:hover:text-white"
     : "font-semibold text-brand-slate hover:text-brand-ink";
 
@@ -101,7 +108,7 @@ const Navbar = () => {
         <div className="mx-auto flex h-16 w-[94%] max-w-[1440px] items-center justify-between gap-3 sm:h-[72px]">
           {/* LEFT: Logo + Audience Switcher */}
           <div className="flex shrink-0 items-center gap-2.5 xl:gap-5">
-            <NavbarLogo isDarkHero={isDarkHero} isSolidHeader={isSolidHeader} />
+            <NavbarLogo isDarkHero={isDarkHero} allowDarkTheme={allowDarkTheme} />
 
             {/* Digital Solutions vs AI Solution Audience Pill Toggle */}
             <div
@@ -113,7 +120,7 @@ const Navbar = () => {
               } relative hidden items-center rounded-full border p-1 backdrop-blur-md transition-colors md:inline-flex ${
                 isDarkHero
                   ? "border-white/15 bg-white/[0.08]"
-                  : isSolidHeader
+                  : allowDarkTheme
                   ? "border-purple-200/90 bg-white/90 shadow-sm dark:border-white/15 dark:bg-white/[0.08]"
                   : "border-purple-200/90 bg-white/90 shadow-sm"
               }`}
@@ -133,7 +140,7 @@ const Navbar = () => {
                 ref={businessBtnRef}
                 type="button"
                 onClick={() => handleAudienceClick("business")}
-                className={`relative z-10 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] transition-colors duration-300 xl:px-3.5 xl:text-xs ${
+                className={`relative z-10 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] transition-colors duration-300 xl:px-3 xl:text-[11px] ${
                   audience === "business"
                     ? isDarkHero
                       ? "font-bold text-[#54258F]"
@@ -148,7 +155,7 @@ const Navbar = () => {
                 ref={startupBtnRef}
                 type="button"
                 onClick={() => handleAudienceClick("startup")}
-                className={`relative z-10 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] transition-colors duration-300 xl:px-3.5 xl:text-xs ${
+                className={`relative z-10 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] transition-colors duration-300 xl:px-3 xl:text-[11px] ${
                   audience === "startup"
                     ? isDarkHero
                       ? "font-bold text-[#54258F]"
@@ -163,13 +170,13 @@ const Navbar = () => {
 
           {/* DESKTOP NAVIGATION + RIGHT ACTIONS */}
           <div className="hidden flex-1 items-center lg:flex">
-            <DesktopMenu isDarkHero={isDarkHero} isSolidHeader={isSolidHeader} />
+            <DesktopMenu isDarkHero={isDarkHero} allowDarkTheme={allowDarkTheme} />
           </div>
 
           {/* MOBILE ACTIONS */}
           <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle isDarkHero={isDarkHero} isSolidHeader={isSolidHeader} />
-            <AuthButton isDarkHero={isDarkHero} isSolidHeader={isSolidHeader} />
+            <ThemeToggle isDarkHero={isDarkHero} allowDarkTheme={allowDarkTheme} />
+            <AuthButton isDarkHero={isDarkHero} allowDarkTheme={allowDarkTheme} />
 
             <button
               type="button"
@@ -180,7 +187,7 @@ const Navbar = () => {
               className={
                 isDarkHero
                   ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-white transition-colors"
-                  : isSolidHeader
+                  : allowDarkTheme
                   ? "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink transition-colors dark:border-white/15 dark:bg-white/[0.08] dark:text-white"
                   : "flex h-9 w-9 items-center justify-center rounded-full border border-purple-200/80 bg-white/90 text-brand-ink transition-colors"
               }

@@ -34,7 +34,7 @@ const AccordionSection = ({
       className="group flex w-full items-center justify-between py-3.5 text-left theme-text"
       aria-expanded={isOpen}
     >
-      <span className="font-display text-[15px] font-semibold transition-colors duration-200 group-hover:text-brand-violet">
+      <span className="font-display text-[13.5px] font-semibold transition-colors duration-200 group-hover:text-brand-violet">
         {title}
       </span>
 
@@ -61,7 +61,7 @@ const AccordionSection = ({
               key={item.label}
               to={item.path}
               onClick={onLinkClick}
-              className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium theme-text-secondary transition-all duration-200 hover:bg-violet-50/80 hover:text-brand-violet dark:hover:bg-violet-500/10"
+              className="group flex items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium theme-text-secondary transition-all duration-200 hover:bg-violet-50/80 hover:text-brand-violet dark:hover:bg-violet-500/10"
             >
               <span>{item.label}</span>
               <span className="translate-x-[-4px] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
@@ -102,7 +102,7 @@ const MobileMenu = ({ open, setOpen }) => {
   };
 
   const rowLinkClass =
-    "group flex items-center justify-between border-b theme-border py-3.5 font-display text-[15px] font-semibold theme-text transition-colors duration-200 hover:text-brand-violet";
+    "group flex items-center justify-between border-b theme-border py-3.5 font-display text-[13.5px] font-semibold theme-text transition-colors duration-200 hover:text-brand-violet";
 
   return (
     <>

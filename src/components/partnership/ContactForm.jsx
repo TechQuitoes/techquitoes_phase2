@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+import api from "../../api";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -16,6 +18,7 @@ export default function ContactForm() {
     interest: "",
     details: "",
   });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,40 +30,39 @@ export default function ContactForm() {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
+    if (submitting) return;
 
-  try {
-    const response = await fetch(
-      "https://project-backend-ten-sooty.vercel.app/api/contact",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      }
-    );
-
-    const data = await response.json();
-
-    if (response.ok) {
-      alert("Message sent successfully!");
-
-      setFormData({
-        name: "",
-        agency: "",
-        email: "",
-        interest: "",
-        details: "",
+    setSubmitting(true);
+    try {
+      const response = await api.post("/api/contact", {
+        form_type: "partnership",
+        ...formData,
       });
-    } else {
-      alert(data.message || "Failed to send email");
+
+      if (response.data?.success !== false) {
+        toast.success("Partnership inquiry sent successfully!");
+        setFormData({
+          name: "",
+          agency: "",
+          email: "",
+          interest: "",
+          details: "",
+        });
+      } else {
+        toast.error(response.data?.message || "Failed to send inquiry");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        error.response?.data?.detail ||
+          error.response?.data?.message ||
+          "Server error. Please try again later."
+      );
+    } finally {
+      setSubmitting(false);
     }
-  } catch (error) {
-    console.error(error);
-    alert("Server error. Please try again later.");
-  }
-};
+  };
 
   return (
      <motion.div
@@ -167,9 +169,10 @@ export default function ContactForm() {
 
             <button
               type="submit"
-              className="mt-4 w-full rounded-[10px] bg-[#9b51e0] py-5 text-[1.1rem] font-semibold text-white shadow-[0_4px_15px_rgba(155,81,224,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7b3ebd] hover:shadow-[0_8px_25px_rgba(155,81,224,0.45)]"
+              disabled={submitting}
+              className="mt-4 w-full rounded-[10px] bg-[#9b51e0] py-5 text-[1.1rem] font-semibold text-white shadow-[0_4px_15px_rgba(155,81,224,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7b3ebd] hover:shadow-[0_8px_25px_rgba(155,81,224,0.45)] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Initialize Engagement Pipeline
+              {submitting ? "Sending..." : "Initialize Engagement Pipeline"}
             </button>
 
             <div className="mt-10 border-t border-white/[0.08] pt-8 text-center text-[0.95rem] leading-[1.8] text-[#94a3b8]">

@@ -85,17 +85,6 @@ const WebSaasDevelopment = () => {
         subtitle:
           "Free consultation, scope review, and transparent quote within 24 hours.",
       }}
-      footerLinks={[
-        { label: "Home", to: "/" },
-        {
-          label: "Portfolio",
-          homeSection: { id: "portfolio", audience: "business" },
-        },
-        {
-          label: "Book Discovery Call",
-          homeSection: { id: "connect-section" },
-        },
-      ]}
     />
   );
 };
