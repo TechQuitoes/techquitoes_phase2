@@ -615,7 +615,7 @@ const OurDna = () => {
 
                 {!portraitFailed ? (
                   <img
-                    src="/image_e1184e.jpg"
+                    src="/ceo.jpeg"
                     alt="Nitin Jain — Co-Founder & Director of Operations at Techquitoes Solutions"
                     className="h-full w-full object-cover object-top"
                     onError={() => setPortraitFailed(true)}
