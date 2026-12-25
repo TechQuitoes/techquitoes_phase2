@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const ICONS = {
   "Web & SaaS Development": (
@@ -115,6 +115,16 @@ const DropdownMenu = ({
   title,
   featured,
 }) => {
+  const { pathname } = useLocation();
+
+  const handleHashScroll = (targetPath) => {
+    if (!targetPath || !targetPath.includes("#")) return;
+    const [basePath, hashId] = targetPath.split("#");
+    if (hashId && pathname === (basePath || "/")) {
+      document.getElementById(hashId)?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div
       className="
@@ -147,6 +157,7 @@ const DropdownMenu = ({
             <Link
               to={item.path}
               key={item.label}
+              onClick={() => handleHashScroll(item.path)}
               className="
                 group/item
                 flex items-center gap-3
@@ -287,6 +298,7 @@ const DropdownMenu = ({
 
           <Link
             to={featured.href ?? "/"}
+            onClick={() => handleHashScroll(featured.href)}
             className="
               group/cta
               mt-4

@@ -33,6 +33,8 @@ import Aproch from "./components/our-aproch/Aproch";
 import WebSaasDevelopment from "./pages/WebSaasDevelopment";
 import MobileAppDevelopment from "./pages/MobileAppDevelopment";
 import CloudDigitalGrowth from "./pages/CloudDigitalGrowth";
+import OurDna from "./pages/OurDna";
+import Careers from "./pages/Careers";
 
 
 function App() {
@@ -57,7 +59,7 @@ function App() {
   return (
     <AudienceProvider>
       <SiteUIProvider>
-        <div className="relative min-h-screen w-full overflow-hidden">
+        <div className="relative min-h-screen w-full overflow-x-clip">
           
           <div className="relative z-10">
             <Toaster position="top-center" />
@@ -160,6 +162,8 @@ function App() {
               <Route path="/signup" element={<Signup />} />
               <Route path="/partnership" element={<Partnership />} />
               <Route path="/ceo" element={<CEO />} />
+              <Route path="/our-dna" element={<OurDna />} />
+              <Route path="/careers" element={<Careers />} />
             </Routes>
 
             <DetailModal />

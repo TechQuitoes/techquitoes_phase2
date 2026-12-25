@@ -72,15 +72,18 @@ export const CAREER_RIBBON_TOP = [
   {
     text: "FULL-STACK REACT & NODE.JS ENGINEER",
     role: "Full-Stack React & Node.js Engineer",
+    roleId: "fullstack-web-developer",
   },
   {
     text: "FLUTTER MOBILE DEVELOPER",
     role: "Flutter Mobile App Developer",
+    roleId: "junior-flutter-developer",
   },
   { text: "BUILD WITH TECHQUITOES" },
   {
     text: "AI & PYTHON AUTOMATION ENGINEER",
     role: "AI & Python Automation Engineer",
+    roleId: "ai-automation-engineer",
   },
   { text: "FAST-PACED PRODUCT TEAMS" },
 ];
@@ -90,6 +93,7 @@ export const CAREER_RIBBON_BOTTOM = [
   {
     text: "OPEN POSITIONS — APPLY NOW",
     role: "Open Positions — Apply Today",
+    target: "/careers#jobs-section",
   },
   {
     text: "SHAREPOINT SPFX & M365 DEVELOPER",
@@ -98,6 +102,7 @@ export const CAREER_RIBBON_BOTTOM = [
   {
     text: "UI/UX PRODUCT DESIGNER",
     role: "UI/UX Product Designer",
+    roleId: "ui-ux-web-designer",
   },
   { text: "SHIP REAL PRODUCTS FROM DAY ONE" },
   {

@@ -87,14 +87,10 @@ const DesktopMenu = ({ isDarkHero = false, allowDarkTheme = false }) => {
 
         {/* OUR DNA (Existing Hover Dropdown Preserved) */}
         <div className="group relative">
-          <a
-            href="/#our-dna"
-            onClick={(e) => handleSectionNav(e, "our-dna")}
-            className={navLinkClass}
-          >
+          <Link to="/our-dna" className={navLinkClass}>
             <span>Our DNA</span>
             <span className={dropdownArrowClass}>↓</span>
-          </a>
+          </Link>
 
           <div
             className="
@@ -109,15 +105,15 @@ const DesktopMenu = ({ isDarkHero = false, allowDarkTheme = false }) => {
               items={[
                 {
                   label: "CEO Message",
-                  path: "/ceo",
+                  path: "/our-dna#leadership",
                 },
                 {
                   label: "Our Culture",
-                  path: "/why-choose-us",
+                  path: "/our-dna#culture",
                 },
                 {
                   label: "Our Approach",
-                  path: "/our-approach",
+                  path: "/our-dna#governance",
                 },
               ]}
               featured={{
@@ -125,7 +121,7 @@ const DesktopMenu = ({ isDarkHero = false, allowDarkTheme = false }) => {
                 description:
                   "Meet the people setting the standard for how TechQuitoes builds and ships.",
                 cta: "Meet the team",
-                href: "/",
+                href: "/our-dna#team",
               }}
             />
           </div>
@@ -140,9 +136,9 @@ const DesktopMenu = ({ isDarkHero = false, allowDarkTheme = false }) => {
           <span>Portfolio &amp; Work</span>
         </a>
 
-        {/* PROCESS */}
-        <Link to="/our-approach" className={navLinkClass}>
-          <span>Process</span>
+        {/* CAREERS */}
+        <Link to="/careers" className={navLinkClass}>
+          <span>Careers</span>
         </Link>
 
         {/* FAQS */}

@@ -1,6 +1,5 @@
 import React from "react";
-import toast from "react-hot-toast";
-import { useSiteUI } from "../context/SiteUIContext";
+import { useNavigate } from "react-router-dom";
 import {
   CAREER_RIBBON_BOTTOM,
   CAREER_RIBBON_TOP,
@@ -10,7 +9,7 @@ const RibbonItems = ({
   items,
   dotColorClass,
   hoverColorClass,
-  onSelectRole,
+  onSelectItem,
   ariaHidden = false,
 }) => (
   <div
@@ -19,17 +18,17 @@ const RibbonItems = ({
   >
     {items.map((item, idx) => (
       <React.Fragment key={`${item.text}-${idx}`}>
-        {item.role ? (
-          <button
-            type="button"
-            onClick={() => onSelectRole(item.role)}
-            className={`cursor-pointer px-4 transition-colors hover:underline ${hoverColorClass}`}
-          >
-            {item.text}
-          </button>
-        ) : (
-          <span className="px-4">{item.text}</span>
-        )}
+        <button
+          type="button"
+          tabIndex={ariaHidden ? -1 : undefined}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectItem(item);
+          }}
+          className={`cursor-pointer px-4 transition-colors hover:underline ${hoverColorClass}`}
+        >
+          {item.text}
+        </button>
         <span className={`text-sm ${dotColorClass}`}>•</span>
       </React.Fragment>
     ))}
@@ -37,21 +36,26 @@ const RibbonItems = ({
 );
 
 const CareersMarquee = () => {
-  const { triggerContact } = useSiteUI();
+  const navigate = useNavigate();
 
-  const handleRoleClick = (role) => {
-    toast.success(`Selected role: ${role}`);
-    triggerContact({
-      mode: "brief",
-      prefill: `Career Application — Role: ${role}. Portfolio / GitHub / LinkedIn URL: `,
-    });
+  const handleItemClick = (item) => {
+    if (item?.roleId) {
+      navigate(`/careers?role=${item.roleId}`);
+      return;
+    }
+    if (item?.target) {
+      navigate(item.target);
+      return;
+    }
+    navigate("/careers");
   };
 
   return (
     <section
       id="careers-ticker"
       aria-label="Careers and Open Positions at techquitoes"
-      className="tq-careers-ribbon-wrap relative w-full select-none overflow-hidden border-b border-purple-200/60 bg-[#F8F7FF] py-10 dark:border-white/10 dark:bg-[#120e21] sm:py-12"
+      onClick={() => navigate("/careers")}
+      className="tq-careers-ribbon-wrap relative w-full cursor-pointer select-none overflow-hidden border-b border-purple-200/60 bg-[#F8F7FF] py-10 dark:border-white/10 dark:bg-[#120e21] sm:py-12"
     >
       <div className="relative flex h-24 items-center justify-center sm:h-28">
         {/* Back Ribbon */}
@@ -61,13 +65,13 @@ const CareersMarquee = () => {
               items={CAREER_RIBBON_TOP}
               dotColorClass="text-[#DB2777]"
               hoverColorClass="hover:text-[#6D28D9]"
-              onSelectRole={handleRoleClick}
+              onSelectItem={handleItemClick}
             />
             <RibbonItems
               items={CAREER_RIBBON_TOP}
               dotColorClass="text-[#DB2777]"
               hoverColorClass="hover:text-[#6D28D9]"
-              onSelectRole={handleRoleClick}
+              onSelectItem={handleItemClick}
               ariaHidden
             />
           </div>
@@ -80,13 +84,13 @@ const CareersMarquee = () => {
               items={CAREER_RIBBON_BOTTOM}
               dotColorClass="text-[#FDE68A]"
               hoverColorClass="hover:text-[#FDE68A]"
-              onSelectRole={handleRoleClick}
+              onSelectItem={handleItemClick}
             />
             <RibbonItems
               items={CAREER_RIBBON_BOTTOM}
               dotColorClass="text-[#FDE68A]"
               hoverColorClass="hover:text-[#FDE68A]"
-              onSelectRole={handleRoleClick}
+              onSelectItem={handleItemClick}
               ariaHidden
             />
           </div>

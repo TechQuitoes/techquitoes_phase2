@@ -23,13 +23,19 @@ const Navbar = () => {
 
   const isHome = location.pathname === "/";
   const isPartnership = location.pathname === "/partnership";
+  const isOurDna = location.pathname === "/our-dna";
+  const isCareers = location.pathname === "/careers";
   const isServicePage =
     location.pathname === "/web-saas-development" ||
     location.pathname === "/mobile-app-development" ||
     location.pathname === "/cloud-digital-growth";
   const isSolidHeader = scrolled;
   const isDarkHero =
-    ((isHome && audience === "startup") || isPartnership) && !scrolled;
+    ((isHome && audience === "startup") ||
+      isPartnership ||
+      isOurDna ||
+      isCareers) &&
+    !scrolled;
   const allowDarkTheme = isSolidHeader || (!isHome && !isServicePage);
 
   // Scroll listener for navbar backdrop & top scroll progress line

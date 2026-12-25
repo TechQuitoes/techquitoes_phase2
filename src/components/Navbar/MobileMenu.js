@@ -7,16 +7,20 @@ import { SERVICES_ITEMS } from "../../data/navData";
 
 const DNA_ITEMS = [
   {
+    label: "Our DNA Overview",
+    path: "/our-dna",
+  },
+  {
     label: "CEO Message",
-    path: "/ceo",
+    path: "/our-dna#leadership",
   },
   {
     label: "Our Culture",
-    path: "/why-choose-us",
+    path: "/our-dna#culture",
   },
   {
     label: "Our Approach",
-    path: "/our-approach",
+    path: "/our-dna#governance",
   },
 ];
 
@@ -60,7 +64,18 @@ const AccordionSection = ({
             <Link
               key={item.label}
               to={item.path}
-              onClick={onLinkClick}
+              onClick={() => {
+                onLinkClick();
+                if (!item.path.includes("#")) return;
+                const [basePath, hashId] = item.path.split("#");
+                if (hashId && window.location.pathname === (basePath || "/")) {
+                  setTimeout(() => {
+                    document
+                      .getElementById(hashId)
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }, 60);
+                }
+              }}
               className="group flex items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium theme-text-secondary transition-all duration-200 hover:bg-violet-50/80 hover:text-brand-violet dark:hover:bg-violet-500/10"
             >
               <span>{item.label}</span>
@@ -191,9 +206,9 @@ const MobileMenu = ({ open, setOpen }) => {
             </span>
           </a>
 
-          {/* PROCESS */}
-          <Link to="/our-approach" onClick={close} className={rowLinkClass}>
-            <span>Process</span>
+          {/* CAREERS */}
+          <Link to="/careers" onClick={close} className={rowLinkClass}>
+            <span>Careers</span>
             <span className="translate-x-[-4px] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
               →
             </span>
