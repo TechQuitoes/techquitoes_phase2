@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import toast from "react-hot-toast";
+import api from "../api";
 import "../styles/careers.css";
+
+const MAX_RESUME_BYTES = 4 * 1024 * 1024; // 4 MB (Vercel serverless safe limit)
+const ALLOWED_RESUME_REGEX = /\.(pdf|docx?)$/i;
 
 const JOBS_DATA = [
   {
@@ -220,6 +225,8 @@ const Careers = () => {
 
   const [formState, setFormState] = useState(INITIAL_FORM_STATE);
   const [resumeFile, setResumeFile] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submittedInfo, setSubmittedInfo] = useState(null);
 
   const activeJob = useMemo(
@@ -234,6 +241,7 @@ const Careers = () => {
       ...prev,
       role: jobId ? matched.id : "general",
     }));
+    setSubmitError("");
     setSubmittedInfo(null);
     setDrawerTab(initialTab);
     setDrawerOpen(true);
@@ -317,33 +325,108 @@ const Careers = () => {
 
   const handleResumeChange = (e) => {
     const file = e.target.files?.[0] || null;
+    if (!file) {
+      setResumeFile(null);
+      return;
+    }
+    if (!ALLOWED_RESUME_REGEX.test(file.name)) {
+      const msg = "Please upload a PDF, DOC, or DOCX file.";
+      setSubmitError(msg);
+      toast.error(msg);
+      e.target.value = "";
+      setResumeFile(null);
+      return;
+    }
+    if (file.size > MAX_RESUME_BYTES) {
+      const msg = "Resume file must be 4 MB or smaller.";
+      setSubmitError(msg);
+      toast.error(msg);
+      e.target.value = "";
+      setResumeFile(null);
+      return;
+    }
+    setSubmitError("");
     setResumeFile(file);
   };
 
-  const handleApplicationSubmit = (e) => {
+  const handleApplicationSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const phone = formState.phone.trim();
+
+    if (!name || !email.includes("@") || !phone) {
+      const msg = "Please fill in your full name, valid email address, and phone number.";
+      setSubmitError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (!resumeFile) {
+      const msg = "Please upload your Resume / CV (PDF, DOC, or DOCX up to 4MB).";
+      setSubmitError(msg);
+      toast.error(msg);
+      return;
+    }
+
     const matchedRole = JOBS_DATA.find((job) => job.id === formState.role);
     const roleLabel = matchedRole
       ? `${matchedRole.title} (${matchedRole.location})`
       : "General / Spontaneous Application";
-    const refId = `TQ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    setSubmittedInfo({
-      name: formState.name.trim() || "Candidate",
-      roleLabel,
-      refId,
-    });
-
-    setFormState((prev) => ({
-      ...INITIAL_FORM_STATE,
-      role: prev.role,
-    }));
-    setResumeFile(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
+    const payload = new FormData();
+    payload.append("role", formState.role);
+    payload.append("role_label", roleLabel);
+    payload.append("name", name);
+    payload.append("email", email);
+    payload.append("phone", phone);
+    if (formState.portfolio.trim()) {
+      payload.append("portfolio", formState.portfolio.trim());
     }
-    if (drawerScrollRef.current) {
-      drawerScrollRef.current.scrollTop = 0;
+    if (formState.note.trim()) {
+      payload.append("note", formState.note.trim());
+    }
+    payload.append("resume", resumeFile);
+
+    setSubmitError("");
+    setSubmitting(true);
+
+    try {
+      const response = await api.post("/api/careers", payload);
+      const refId =
+        response.data?.ref_id ||
+        `TQ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      toast.success("Application submitted successfully!");
+      setSubmittedInfo({
+        name,
+        roleLabel,
+        refId,
+      });
+
+      setFormState((prev) => ({
+        ...INITIAL_FORM_STATE,
+        role: prev.role,
+      }));
+      setResumeFile(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+      if (drawerScrollRef.current) {
+        drawerScrollRef.current.scrollTop = 0;
+      }
+    } catch (error) {
+      console.error("Career application submit error:", error);
+      const errMsg =
+        error.response?.data?.detail ||
+        error.response?.data?.message ||
+        "Could not submit your application. Please try again.";
+      setSubmitError(errMsg);
+      toast.error(errMsg);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -1009,6 +1092,7 @@ const Careers = () => {
                   <form
                     onSubmit={handleApplicationSubmit}
                     className="space-y-5"
+                    noValidate
                   >
                     <div>
                       <label
@@ -1169,14 +1253,13 @@ const Careers = () => {
                           </span>
                         )}
                         <span className="mt-1 text-xs text-slate-400">
-                          PDF, DOC, DOCX up to 5MB
+                          PDF, DOC, DOCX up to 4MB
                         </span>
                         <input
                           ref={fileInputRef}
                           type="file"
                           id="applicantResume"
                           accept=".pdf,.doc,.docx"
-                          required
                           onChange={handleResumeChange}
                           className="hidden"
                         />
@@ -1202,11 +1285,20 @@ const Careers = () => {
                       />
                     </div>
 
+                    {submitError && (
+                      <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                        {submitError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-careers-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-careers-600/25 transition hover:bg-careers-700 sm:text-base"
+                      disabled={submitting}
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-careers-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-careers-600/25 transition hover:bg-careers-700 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
                     >
-                      <span>Submit Application</span>
+                      <span>
+                        {submitting ? "Submitting..." : "Submit Application"}
+                      </span>
                       <svg
                         className="h-5 w-5"
                         fill="none"
@@ -1257,7 +1349,7 @@ const Careers = () => {
                     </span>{" "}
                     has been logged and routed directly to our hiring desk (
                     <span className="font-mono text-xs text-slate-800">
-                      sj@techquitoes.com
+                      hello@techquitoes.com
                     </span>
                     ).
                   </p>
